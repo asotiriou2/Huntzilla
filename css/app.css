@@ -259,6 +259,15 @@ a.card:hover { background: var(--fill-2); }
   font-family: var(--sans);
 }
 .text-btn:hover { text-decoration: underline; }
+.loc-note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
 
 
 /* the pop up box (feedback, skip, location) */

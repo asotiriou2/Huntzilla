@@ -42,6 +42,12 @@ function showClue() {
   byId("answer-error").innerText = "";
   byId("submit-btn").innerText = "Send answer";
 
+  if (question.requiresLocation) {
+    show("loc-note");
+  } else {
+    hide("loc-note");
+  }
+
   if (question.canBeSkipped) {
     show("skip-btn");
   } else {
@@ -129,6 +135,10 @@ function submitAnswer() {
   let answer = formatAnswer(question.questionType, raw);
   sending = true;
   byId("submit-btn").innerText = "Checking…";
+  if (question.requiresLocation) {
+    sendWithLocation(answer);
+    return;
+  }
   sendIt(answer);
 }
 
@@ -192,6 +202,50 @@ function doSkip() {
 }
 
 
+// location
+
+// the two buttons on the "turn on your location" screen
+function allowLocation() {
+  setLocationPrimed();
+  hide("primer");
+  updateLocation(null);
+  startLocationUpdates();
+  loadQuestion();
+}
+
+function skipPrimer() {
+  setLocationPrimed();
+  hide("primer");
+  loadQuestion();
+}
+
+// location clues need a fresh position on the server before the answer, or the
+// server thinks you're still wherever you were 2 mins ago
+function sendWithLocation(answer) {
+  let done = false;
+  updateLocation(function () {
+    if (done) return;
+    done = true;
+    sendIt(answer);
+  });
+
+  // getCurrentPosition just never answers if location is blocked,
+  // so if nothing comes back after 10 secs we give up and tell them
+  setTimeout(function () {
+    if (done) return;
+    done = true;
+    sending = false;
+    byId("submit-btn").innerText = "Send answer";
+    showLocationNeeded();
+  }, 10000);
+}
+
+function showLocationNeeded() {
+  let text = "Turn on location for this site in your browser settings, go to the place and try again.";
+  openDialog("!", "", "This clue needs your location", "", text, "OK", null, false);
+}
+
+
 // popup
 
 // one popup for everything (right, wrong, skip, errors).
@@ -234,6 +288,10 @@ function gameError(data) {
     show("offline-note");
     return;
   }
+  if (data.kind === "location") {
+    showLocationNeeded();
+    return;
+  }
   if (data.kind === "session-unknown") {
     endSession();
     openDialog("!", "", "Game not found", "", errorText(data), "Back to the hunts", function () {
@@ -254,6 +312,7 @@ function endGame(kind) {
   let hunt = getCurrentHunt();
 
   stopHeader();
+  stopLocationUpdates();
   hide("loading");
   hide("clue-view");
 
@@ -291,5 +350,12 @@ if (!getCurrentHunt()) {
   startHeader(function () {
     endGame("expired");
   });
-  loadQuestion();
+  // the location screen only shows the first time
+  if (locationSupported() && !loadData(PRIMED_KEY, false)) {
+    hide("loading");
+    show("primer");
+  } else {
+    if (isLocationOn()) startLocationUpdates();
+    loadQuestion();
+  }
 }
