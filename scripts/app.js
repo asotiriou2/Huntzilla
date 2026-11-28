@@ -163,9 +163,19 @@ function joinHunt() {
   });
 }
 
+// shows the yellow strip if you closed the tab mid hunt and theres still time left
+function showResume() {
+  let hunt = getCurrentHunt();
+  if (getSession() && hunt && hunt.deadline > new Date().getTime()) {
+    byId("resume-name").innerText = hunt.name;
+    show("resume");
+  }
+}
+
 
 if (addressValue("hunt")) {
   openJoin(addressValue("hunt"));
 } else {
+  showResume();
   loadHunts();
 }

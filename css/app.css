@@ -139,6 +139,18 @@ a.card:hover { background: var(--fill-2); }
 .state-card { text-align: center; padding: 28px 20px; }
 .state-card .btn { margin-top: 14px; }
 
+/* "you have a hunt going" bit */
+.resume-strip {
+  display: block;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--hz-yellow-soft);
+  border: 2px solid var(--hz-yellow);
+  color: var(--text);
+  text-decoration: none;
+}
+.resume-strip:hover { background: var(--hz-yellow); }
 
 .list-footer {
   display: flex;

@@ -42,6 +42,12 @@ function showClue() {
   byId("answer-error").innerText = "";
   byId("submit-btn").innerText = "Send answer";
 
+  if (question.canBeSkipped) {
+    show("skip-btn");
+  } else {
+    hide("skip-btn");
+  }
+
   buildAnswer();
   show("clue-view");
 }
@@ -160,6 +166,29 @@ function pointsText(n) {
   if (!n) return "";
   if (n > 0) return "+" + n + " points";
   return n + " points";
+}
+
+
+// skip
+
+function askSkip() {
+  let text = "You can't come back to it after.";
+  openDialog("?", "", "Skip this clue?", pointsText(question.skipScore), text, "Skip it", doSkip, true);
+}
+
+function doSkip() {
+  skipQuestion(getSession()).then(function (data) {
+    if (data.status === "ERROR") {
+      gameError(data);
+      return;
+    }
+    refreshScore();
+    if (data.completed) {
+      endGame("finished");
+    } else {
+      loadQuestion();
+    }
+  });
 }
 
 
