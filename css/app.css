@@ -87,6 +87,32 @@ button.bar-link {
 }
 
 
+/* tab bar at the bottom of the screen */
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 50; /* stays on top https://www.w3schools.com/cssref/pr_pos_z-index.php */
+  display: flex;
+  width: 100%;
+  background: var(--night);
+  border-top: 3px solid var(--hz-yellow);
+}
+.tabbar a {
+  flex-grow: 1;
+  padding: 12px 4px 14px;
+  color: var(--on-night-dim);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.tabbar a:hover { color: var(--on-night); }
+.tabbar a.is-here { color: var(--hz-yellow); }
+/* space at the bottom so the tab bar doesnt cover stuff */
+.has-tabbar { padding-bottom: 80px; }
+
 /* the page column */
 
 .screen {
@@ -326,6 +352,10 @@ a.card:hover { background: var(--fill-2); }
 }
 
 
+
+/* map and past answers */
+
+.coords { font-size: 22px; font-weight: 700; }
 
 
 

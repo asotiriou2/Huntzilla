@@ -333,6 +333,7 @@ function endGame(kind) {
       byId("end-score").innerText = data.score + " points";
     });
   }
+  hide("tabbar");
 
   show("end-view");
   endSession();

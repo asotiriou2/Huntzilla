@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where you are · Huntzilla</title>
+  <link rel="icon" type="image/png" href="media/brand/favicon-48.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="game has-tabbar">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="game-header">
+    <div class="gh-row">
+      <p class="gh-hunt" id="gh-hunt"></p>
+      <p class="gh-time" id="gh-time">--:--</p>
+      <p class="gh-score" id="gh-score">0 pts</p>
+    </div>
+  </header>
+
+  <main class="screen" id="main">
+    <h1>Where you are</h1>
+
+    <section class="card" id="place">
+      <p class="field-label">YOUR LOCATION</p>
+      <p class="coords" id="coords">Finding you…</p>
+      <p class="muted" id="place-time"></p>
+      <p><a class="text-link" id="maps-link" href="https://www.google.com/maps" target="_blank" rel="noopener" style="display: none">Open in Google Maps →</a></p>
+      <button class="btn btn-light" type="button" onclick="findMe()">Update my location</button>
+    </section>
+
+    <h2>Places you've been</h2>
+    <p class="muted" id="trail-empty">Nothing yet. Your location is saved every 2 minutes while you play.</p>
+    <ol id="trail"></ol>
+  </main>
+
+  <nav class="tabbar">
+    <a href="question.html">Clue</a>
+    <a class="is-here" href="map.html">Map</a>
+  </nav>
+
+  <script src="scripts/logic.js"></script>
+  <script src="scripts/api.js"></script>
+  <script src="scripts/state.js"></script>
+  <script src="scripts/page.js"></script>
+  <script src="scripts/header.js"></script>
+  <script src="scripts/location.js"></script>
+  <script src="scripts/map.js"></script>
+</body>
+</html>
