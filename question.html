@@ -27,8 +27,19 @@
   <main class="screen" id="main">
     <p class="muted" id="loading">Getting your clue…</p>
 
+    <!-- shows once before the browser asks for location -->
+    <section class="card" id="primer" style="display: none">
+      <h1>Turn on your location</h1>
+      <p>Some clues only count when you answer them at the place. While you play, we send your location to the game every 2 minutes.</p>
+      <div class="clue-actions">
+        <button class="btn btn-lg" type="button" onclick="allowLocation()">Turn on location</button>
+        <button class="text-btn" type="button" onclick="skipPrimer()">Not now</button>
+      </div>
+    </section>
+
     <!-- the clue -->
     <section id="clue-view" style="display: none">
+      <p class="loc-note" id="loc-note" style="display: none">Answer this one at the place: we check your location.</p>
       <div class="question-text" id="question-text"></div>
       <div id="answer-area"></div>
       <p class="field-error" id="answer-error"></p>
@@ -68,6 +79,7 @@
   <script src="scripts/state.js"></script>
   <script src="scripts/page.js"></script>
   <script src="scripts/header.js"></script>
+  <script src="scripts/location.js"></script>
   <script src="scripts/question.js"></script>
 </body>
 </html>
