@@ -23,6 +23,10 @@
                 </li>
                 <li class="menu-option">
                    <a href="leaderboard.html">Leaderboard</a>
+                <li class="menu-option" style="margin-left: auto;">
+                 <a href="#" id="help-btn">Help ❓</a>
+                
+                
                 </li>
             </ul>
         </nav>
@@ -69,6 +73,8 @@
             </li>
             <li class="menu-option">
                 <a href="leaderboard.html">Leaderboard</a>
+                            <li class="menu-option">
+                <a href="help.html">Help ❓</a>
             </li>
         </ul>
     </div>
@@ -130,10 +136,25 @@
 <!--            </audio>-->
         </div>
     </main>
-
+<div id="help-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:#fdf6e3; width:90%; max-width:500px; padding:20px; border-radius:10px; box-shadow:0 5px 25px rgba(0,0,0,0.4);">
+    <h2 style="font-family:serif;">How to Play</h2>
+    <div style="background:#dbe4ff; padding:10px; margin-top:10px; border-radius:5px;"><b>1. How to find monsters? ▼</b></div>
+    <p style="padding:5px 10px; font-size:14px;">Walk on map, monsters will appear. Explore different areas to find rare ones.</p>
+    <div style="background:#dbe4ff; padding:10px; border-radius:5px;"><b>2. How to catch? ▼</b></div>
+    <p style="padding:5px 10px; font-size:14px;">Click on monster to catch. Be quick! Some monsters run away fast.</p>
+    <div style="background:#dbe4ff; padding:10px; border-radius:5px;"><b>3. How to get points? ▼</b></div>
+    <p style="padding:5px 10px; font-size:14px;">Each monster gives points. Rare monsters give more points and go to Leaderboard.</p>
+    <button id="close-help" style="width:100%; background:#e74c3c; color:white; border:none; padding:12px; margin-top:15px; border-radius:5px; cursor:pointer;">Close</button>
+  </div>
+</div>
     <script type="module" src="scripts/app.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet">
+<script>
+  document.getElementById('help-btn').onclick = function(e){ e.preventDefault(); document.getElementById('help-modal').style.display='flex'; }
+  document.getElementById('close-help').onclick = function(){ document.getElementById('help-modal').style.display='none'; }
+</script>
 </body>
 </html>
