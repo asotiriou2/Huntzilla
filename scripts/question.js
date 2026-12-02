@@ -194,9 +194,9 @@ if (!sessionCookie){
                 // Completed the treasure hunt
                 // Redirect to leaderboard
                 // Remove session from cookie
-                localStorage.removeItem("currentscore");
                 document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
                 location.href = "leaderboard.html";
+                localStorage.removeItem("currentscore");
                 return;
             }
             //Update local storage for the current question status
@@ -223,14 +223,14 @@ if (!sessionCookie){
             error.innerText = "You cannot skip this question.";
             return;
         }
-       const response = await skipQuestion(sessionCookie.value);
-        if (response.comleted){
+       const data = await skipQuestion(sessionCookie.value);
+        if (data.comleted){
             localStorage.removeItem("currentscore");
             document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
             location.href = "leaderboard.html";
             return;
         }
-        currentscore = currentscore + response.scoreAdjustment;
+        currentscore = currentscore + data.scoreAdjustment;
         localStorage.setItem("currentscore", currentscore);
         const questions = JSON.parse(localStorage.getItem("questions"));
         questions[`question_${questionData.currentQuestionIndex}`] = "skipped";
