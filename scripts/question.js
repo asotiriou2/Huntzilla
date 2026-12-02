@@ -179,6 +179,7 @@ if (!sessionCookie){
         const data = await response.json();
         if (data.status === "OK"){
             if (data.completed){
+                console.log("hello?")
                 // Completed the treasure hunt
                 // Redirect to leaderboard
                 // Remove session from cookie
@@ -210,7 +211,12 @@ if (!sessionCookie){
             error.innerText = "You cannot skip this question.";
             return;
         }
-        await skipQuestion(sessionCookie.value);
+        const data = await skipQuestion(sessionCookie.value);
+        if (data.completed === true){
+            document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            location.href = "leaderboard.html";
+            return;
+        }
         const questions = JSON.parse(localStorage.getItem("questions"));
         questions[`question_${questionData.currentQuestionIndex}`] = "skipped";
 
