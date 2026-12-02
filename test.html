@@ -7,13 +7,61 @@
     <link rel="icon"  type="image/x-icon" href = "./media/logo2.png" />
 </head>
 <body>
-    <h1 id="testpage">This is the Testing Page</h1>
-    <p id = "first-paragraph">Choose Below The Type Of Testing You Want To Do: </p>
-   <div id = "test-links" >
-    <a href = "UnitTesting.html">Unit Testing</a>
-    <a href = "UserAcceptance.html">User Acceptance </a>
-    <a href = "heuristicEvaluation.html">heuristics Evaluation</a>
-   </div>
+<h1 id="testpage">This is the Testing Page</h1>
+<p id = "first-paragraph">Choose Below The Type Of Testing You Want To Do: </p>
+<button class="tablink" onclick="openpage('unit-testing',this,'red')"> UnitTesting</button>
+<button class="tablink" onclick="openpage('user-acceptance',this,'blue')"> UserAcceptance</button>
+<button class="tablink" onclick="openpage('heuristics-evaluation',this,'green')"> heuristicsEvaluation</button>
+
+<div id="unitTesting" class="tabcontent">
+    <a class="link" href = "UnitTesting.html">Unit Testing</a>
+    <p>Unit Testing is when you test the different component of the web app</p>
+
+</div>
+
+<div id="userAcceptance" class="tabcontent">
+    <a class="link" href = "UserAcceptance.html">UserAcceptance</a>
+    <p>This is the testing for the users </p>
+
+</div>
+
+<div id="HeuristicsEvaluation" class="tabcontent">
+    <a class="link" href = "heuristicEvaluation.html">heuristics Evaluation</a>
+    <p>Guidelines of Testing </p>
+
+</div>
+
+<script>
+    function openpage(pageName,element,colour) {
+        var i, tabcontent, tablink;
+        tabcontent = document.getElementsByClassName('tabcontent')
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = 'none';
+        }
+        tablink = document.getElementsByClassName('tablink')
+        for (i = 0; i < tablink.length; i++) {
+            tabcontent[i].style.display='none';
+            if(tablink[i] === element) {
+                tabcontent[i].style.display='block';
+                tabcontent[i].style.backgroundColor=colour;
+                console.log(tablink[i])
+                console.log(element);
+            }
+
+        }
+
+
+
+
+
+
+
+     }
+
+</script>
+
+
+
 </body>
 <script src="./scripts/test.js"></script>
 </html>

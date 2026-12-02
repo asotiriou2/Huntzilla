@@ -1,5 +1,6 @@
 body{
-    background-color: #ffffff;
+    height:100vh;
+    background-color: rgb(63 63 63 / 0.34);
     color: black;
 }
 
@@ -14,5 +15,32 @@ body{
     text-align: left;
     font-size: 20px;
  }
+ #bar{
+     background-color: rgb(63 63 63);
+ }
 
-
+.link{
+    color: rgb(255 255 255);
+    padding: 100px;
+}
+.tablink{
+    background-color: #555;
+    color: white;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 17px;
+    width: 25%;
+}
+.tablink:hover{
+    background-color: #777;
+}
+.tabcontent {
+    color: white;
+    display: none;
+    padding: 100px 20px;
+    height: 100%;
+}
+#unitTesting {background-color: red;}
