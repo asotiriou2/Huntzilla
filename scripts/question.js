@@ -224,6 +224,12 @@ if (!sessionCookie){
             return;
         }
        const response = await skipQuestion(sessionCookie.value);
+        if (response.comleted){
+            localStorage.removeItem("currentscore");
+            document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            location.href = "leaderboard.html";
+            return;
+        }
         currentscore = currentscore + response.scoreAdjustment;
         localStorage.setItem("currentscore", currentscore);
         const questions = JSON.parse(localStorage.getItem("questions"));
