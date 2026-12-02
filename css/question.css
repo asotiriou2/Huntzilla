@@ -14,7 +14,11 @@
     margin-top: 150px;
     max-width: 700px;
 }
-
+#game-started{
+    background-color: white;
+    opacity: 1;
+    color: black;
+}
 #question-box{
     max-width: 1000px;
     display: flex;
@@ -27,7 +31,7 @@
 #question{
     font-size: 20px;
     text-align: center;
-    color: #ffffff;
+    color: black;
 }
 #question-box h3{
     font-size: 25px;
@@ -57,7 +61,7 @@
 }
 #boolean-answer button,
 #mcq-answer button{
-    background-color: #ffffff;
+    background-color: #E0F2FE;
     color: black;
     font-size: 18px;
     padding: 15px;
@@ -102,7 +106,8 @@
     font-size: 16px;
     border-radius: 15px;
     color: black;
-    background-color: rgb(224 224 224);
+    background-color: rgb(255 255 255);
+    border: 1px solid black;
     min-width: 500px;
     width: 100%;
 }
@@ -114,6 +119,7 @@
     justify-content: center;
     gap: 30px;
     width: 100%;
+    margin-top: 50px;
 }
 #submit-answer{
     font-size: 20px;
@@ -123,26 +129,23 @@
     cursor: pointer;
     border-radius: 10px;
     border: none;
-    margin-top: 50px;
     width: 300px;
 }
 #skip[aria-hidden="true"]{
     display: none;
 }
 #skip{
-    position: absolute;
-    top: 130px;
-    right: 20px;
-    font-size: 16px;
+    font-size: 20px;
     cursor: pointer;
-    border-radius: 15px;
+    border-radius: 10px;
     border: none;
-    padding: 10px;
+    padding: 15px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: #450096;
-    background-color: rgb(237 219 255);
+    width: 70px;
+    background-color: #ffe78e;
+    color: black;
+    justify-content: center;
 }
 
 #skip svg{
@@ -170,13 +173,13 @@
     justify-content: flex-start;
     /*gap: 20px;*/
     position: absolute;
-    top: 130px;
+    top: 30px;
     left: 20px;
 }
 #score-container span{
     width: 40px;
     height: 2px;
-    background-color: white;
+    background-color: #c7c7c7;
 }
 .question-number{
     display: flex;
@@ -184,10 +187,9 @@
     justify-content: center;
     border-radius: 50%;
     color: black;
-    background-color: #b2b2b2;
     font-size: 20px;
     padding: 7px 12px;
-    border: 2px solid #e1e1e1;
+    border: 2px solid #d0d0d0;
     width: 40px;
     height: 40px;
 }
@@ -215,6 +217,16 @@
     stroke: white;
     stroke-width: 3px;
 }
+#point-system{
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 @media screen and (max-width: 1150px){
 
     #question-panel{
@@ -264,9 +276,8 @@
         margin-top: 25px;
         padding: 11px;
     }
-    #score-container,
-    #skip{
-        top: 100px;
+    #score-container{
+        /*top: 100px;*/
         font-size: 14px;
         border-radius: 12px;
     }
