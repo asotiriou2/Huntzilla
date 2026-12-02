@@ -15,6 +15,7 @@ const error = document.getElementById("error");
 const skipButton = document.getElementById("skip");
 const scoreContainer = document.getElementById("score-container");
 const questionHeading = document.querySelector("#question-box h3");
+const score = document.getElementById("score");
 
 // Inputs
 const integerInput = document.getElementById("integer");
@@ -247,6 +248,12 @@ if (!sessionCookie){
             }
 
         })
+    }
+    let score = 0;
+    if (answer === true){
+        score += 10;
+        document.getElementById("score").innerHTML = score;
+
     }
 }
 
