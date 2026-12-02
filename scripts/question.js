@@ -16,6 +16,7 @@ const skipButton = document.getElementById("skip");
 const scoreContainer = document.getElementById("score-container");
 const questionHeading = document.querySelector("#question-box h3");
 const score = document.getElementById("score");
+let currentscore = 0;
 
 // Inputs
 const integerInput = document.getElementById("integer");
@@ -25,6 +26,14 @@ const falseButton = document.getElementById("false");
 const textInput = document.getElementById("input");
 const booleanButtons = document.querySelector("#boolean-answer .buttons");
 const mcqButtons = document.querySelector("#mcq-answer .buttons");
+
+
+if(localStorage.getItem("currentscore") !== null) {
+    currentscore = parseInt(localStorage.getItem("currentscore"));
+    score.innerHTML = currentscore;
+}else{
+    currentscore = 0;
+}
 
 let answer = "";
 let questionData;
@@ -177,11 +186,15 @@ if (!sessionCookie){
         const ANSWER_URL = `${API_URL}/answer?session=${sessionCookie.value}&answer=${answer}`;
         const response = await fetch(ANSWER_URL);
         const data = await response.json();
+        currentscore = currentscore + data.scoreAdjustment;
+        score.innerHTML = currentscore;
+        localStorage.setItem("currentscore", currentscore);
         if (data.status === "OK"){
             if (data.completed){
                 // Completed the treasure hunt
                 // Redirect to leaderboard
                 // Remove session from cookie
+                localStorage.removeItem("currentscore");
                 document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
                 location.href = "leaderboard.html";
                 return;
@@ -210,7 +223,9 @@ if (!sessionCookie){
             error.innerText = "You cannot skip this question.";
             return;
         }
-        await skipQuestion(sessionCookie.value);
+       const response = await skipQuestion(sessionCookie.value);
+        currentscore = currentscore + response.scoreAdjustment;
+        localStorage.setItem("currentscore", currentscore);
         const questions = JSON.parse(localStorage.getItem("questions"));
         questions[`question_${questionData.currentQuestionIndex}`] = "skipped";
 
@@ -249,12 +264,9 @@ if (!sessionCookie){
 
         })
     }
-    let score = 0;
-    if (answer === true){
-        score += 10;
-        document.getElementById("score").innerHTML = score;
 
-    }
+
+
 }
 
 
