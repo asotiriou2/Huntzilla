@@ -288,3 +288,7 @@
         margin-bottom: 30px;
     }
 }
+#point-system{
+    display: flex;
+    flex-direction: column;
+}
