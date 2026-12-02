@@ -1,6 +1,6 @@
 body{
     height:100vh;
-    background-color: rgb(63 63 63 / 0.34);
+    background-color: rgb(255 255 255);
     color: black;
 }
 
@@ -15,16 +15,11 @@ body{
     text-align: left;
     font-size: 20px;
  }
- #bar{
-     background-color: rgb(63 63 63);
- }
 
-.link{
-    color: rgb(255 255 255);
-    padding: 100px;
-}
+
+
 .tablink{
-    background-color: #555;
+    background-color: #777;
     color: white;
     float: left;
     border: none;
