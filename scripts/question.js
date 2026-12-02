@@ -33,6 +33,7 @@ if(localStorage.getItem("currentscore") !== null) {
     score.innerHTML = currentscore;
 }else{
     currentscore = 0;
+    localStorage.setItem("currentscore", "0");
 }
 
 let answer = "";
@@ -187,10 +188,10 @@ if (!sessionCookie){
         const response = await fetch(ANSWER_URL);
         const data = await response.json();
         currentscore = currentscore + data.scoreAdjustment;
-        score.innerHTML = currentscore;
         localStorage.setItem("currentscore", currentscore);
         if (data.status === "OK"){
             if (data.completed){
+                console.log("Completed?" +data.completed);
                 // Completed the treasure hunt
                 // Redirect to leaderboard
                 // Remove session from cookie
@@ -224,7 +225,7 @@ if (!sessionCookie){
             return;
         }
        const data = await skipQuestion(sessionCookie.value);
-        if (data.comleted){
+        if (data.completed){
             localStorage.removeItem("currentscore");
             document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
             location.href = "leaderboard.html";
