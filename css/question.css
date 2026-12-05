@@ -273,13 +273,7 @@
     font-weight: 550;
     color: white;
 }
-#camera-modal header #camera-views{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 15px;
-}
+
 #camera-modal header #camera-views .camera-view-button{
     display: flex;
     align-items: center;
@@ -329,6 +323,25 @@
 #camera-modal #preview{
     width: 100%;
     height: 100%;
+}
+#camera-modal #camera-container #camera-views{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+#camera-modal #camera-container #camera-info{
+    font-size: 25px;
+    color: black;
+    font-weight: 550;
+    display: none;
+}
+#camera-modal #camera-container #camera-info.show{
+    display: block;
 }
 #qr-button{
     display: flex;

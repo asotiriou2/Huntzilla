@@ -198,26 +198,43 @@ export const QRScannerInit = () => {
 
     let scanner = new Instascan.Scanner(opts);
     const cameraViews = document.getElementById("camera-views");
+    const cameraContainer = document.getElementById("camera-container");
 
     let cameraButtons = [];
+    let cameraMsg;
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
 
             for (let i=0; i<cameras.length; i++){
+                if (cameras.length === 1){
+                    scanner.start(cameras[0]);
+                    break;
+                }
+                const cameraMsg = document.createElement("p");
+                cameraMsg.innerHTML = "Select a camera.";
+                cameraMsg.id = "camera-info";
+                cameraMsg.className = "show";
+                cameraContainer.appendChild(cameraMsg);
+
                 const button = document.createElement("button");
                 button.id = `camera-${i}`;
                 button.classList.add("camera-view-button");
                 button.innerText = `${i+1}`;
                 cameraButtons.push(button);
 
-                button.addEventListener("click", () => {
-                    scanner.start(cameras[i]);
-                });
+                // button.addEventListener("click", () => {
+                //     scanner.start(cameras[i]);
+                // });
                 cameraViews.appendChild(button);
             }
             cameraButtons.forEach((button, index) => {
+                // By default, show a camera
+                // scanner.start(cameras[index]);
                 button.addEventListener("click", () => {
+                    if (cameraMsg.className === "show"){
+                        cameraMsg.classList.remove("show");
+                    }
                     button.classList.add("selected");
                     scanner.start(cameras[index]);
                     for (let i=0; i<cameraButtons.length; i++){
@@ -240,7 +257,7 @@ export const QRScannerInit = () => {
         const dataReceivedFooter = document.getElementById("data-received");
         dataReceivedFooter.classList.add("data");
         document.getElementById("content").innerHTML = content;
-
+        scanner.stop();
     });
 
 
