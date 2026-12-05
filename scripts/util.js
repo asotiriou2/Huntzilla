@@ -204,7 +204,7 @@ export const QRScannerInit = () => {
             questionBox.innerHTML = "";
             for (let i=0; i<cameras.length; i++){
                 console.log(cameras[i]);
-                questionBox.innerHTML += cameras[i].name;
+                questionBox.innerHTML += cameras[i].id;
                 console.log(cameras[i].name);
 
             }
