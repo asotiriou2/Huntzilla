@@ -280,7 +280,7 @@
     justify-content: flex-start;
     gap: 15px;
 }
-#camera-modal header #camera-views #camera-view-button{
+#camera-modal header #camera-views .camera-view-button{
     display: flex;
     align-items: center;
     justify-content: center;
