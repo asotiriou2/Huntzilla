@@ -202,7 +202,7 @@ export const QRScannerInit = () => {
 
     let cameraButtons = [];
     let cameraMsg;
-
+    let counter = 0;
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
 
@@ -211,11 +211,15 @@ export const QRScannerInit = () => {
                     scanner.start(cameras[0]);
                     break;
                 }
-                const cameraMsg = document.createElement("p");
-                cameraMsg.innerHTML = "Select a camera.";
-                cameraMsg.id = "camera-info";
-                cameraMsg.className = "show";
-                cameraContainer.appendChild(cameraMsg);
+                if (counter === 0){
+                    const cameraMsg = document.createElement("p");
+                    cameraMsg.innerHTML = "Select a camera.";
+                    cameraMsg.id = "camera-info";
+                    cameraMsg.className = "show";
+                    cameraContainer.appendChild(cameraMsg);
+                    counter++;
+                }
+
 
                 const button = document.createElement("button");
                 button.id = `camera-${i}`;
@@ -226,7 +230,7 @@ export const QRScannerInit = () => {
                 // button.addEventListener("click", () => {
                 //     scanner.start(cameras[i]);
                 // });
-                cameraViews.appendChild(button);
+                cameraContainer.appendChild(button);
             }
             cameraButtons.forEach((button, index) => {
                 // By default, show a camera
