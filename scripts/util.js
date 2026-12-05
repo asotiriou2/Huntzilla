@@ -211,7 +211,7 @@ export const QRScannerInit = () => {
                 button.classList.add("camera-view-button");
                 button.innerText = cameras[i];
                 button.addEventListener("click", () => {
-                    scanner.start(i);
+                    scanner.start(cameras[i]);
                 });
                 cameraViews.appendChild(button);
             }
