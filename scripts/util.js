@@ -200,15 +200,21 @@ export const QRScannerInit = () => {
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
-            const questionBox = document.querySelector("#question-box h3");
-            questionBox.innerHTML = "";
+            // const questionBox = document.querySelector("#question-box h3");
+            // for (let i=0; i<cameras.length; i++){
+            //     console.log(cameras[i]);
+            //     // questionBox.innerHTML += cameras[i].name;
+            //     // console.log(cameras[i].name);
+            //
+            // }
+            let backCamera = null;
             for (let i=0; i<cameras.length; i++){
-                console.log(cameras[i]);
-                questionBox.innerHTML += cameras[i].name;
-                console.log(cameras[i].name);
-
+                if (cameras[i].name.includes("back")){
+                    backCamera = cameras[i];
+                    break;
+                }
             }
-            scanner.start(cameras[0]);
+            scanner.start(backCamera);
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
