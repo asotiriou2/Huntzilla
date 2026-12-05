@@ -252,5 +252,11 @@ export const QRScannerInit = () => {
         document.getElementById("preview").className = "active";
         document.getElementById("content").innerHTML = content;
         scanner.stop();
+        cameraButtons.forEach((button) => {
+            if (button.classList.contains("selected")){
+                button.classList.remove("selected");
+            }
+        })
+        cameraInfo.classList.add("show");
     });
 }
