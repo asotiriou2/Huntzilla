@@ -167,7 +167,7 @@ export const hamburgerButtonHandler = () => {
  * @constructor
  */
 export const QRScannerInit = () => {
-    var opts = {
+    let opts = {
         // Whether to scan continuously for QR codes. If false, use scanner.scan() to
         // manually scan. If true, the scanner emits the "scan" event when a QR code is
         // scanned. Default true.
@@ -197,17 +197,32 @@ export const QRScannerInit = () => {
     };
 
     let scanner = new Instascan.Scanner(opts);
+    const cameraViews = document.getElementById("camera-views");
+
+    let currentCamera = -1;
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
-            let cameraToUse = -1;
+            currentCamera = cameras[0];
+
             for (let i=0; i<cameras.length; i++){
-                if (cameras[i].name.includes("back")){
-                    cameraToUse = cameras[i];
-                    break;
-                }
+                const button = document.createElement("button");
+                button.id = `camera-${i}`;
+                button.classList.add("camera-view-button");
+                button.innerText = cameras[i];
+                button.addEventListener("click", () => {
+                    scanner.start(i);
+                });
+                cameraViews.appendChild(button);
             }
-            cameraToUse !== -1 ? scanner.start(cameraToUse) : scanner.start(cameras[0]);
+            // let cameraToUse = -1;
+            // for (let i=0; i<cameras.length; i++){
+            //     if (cameras[i].name.includes("back")){
+            //         cameraToUse = cameras[i];
+            //         break;
+            //     }
+            // }
+            // cameraToUse !== -1 ? scanner.start(cameraToUse) : scanner.start(cameras[0]);
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
@@ -223,4 +238,6 @@ export const QRScannerInit = () => {
         document.getElementById("content").innerHTML = content;
 
     });
+
+
 }
