@@ -199,30 +199,34 @@ export const QRScannerInit = () => {
     let scanner = new Instascan.Scanner(opts);
     const cameraViews = document.getElementById("camera-views");
 
-    let currentCamera = -1;
+    let cameraButtons = [];
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
-            currentCamera = cameras[0];
 
             for (let i=0; i<cameras.length; i++){
                 const button = document.createElement("button");
                 button.id = `camera-${i}`;
                 button.classList.add("camera-view-button");
                 button.innerText = `${i+1}`;
+                cameraButtons.push(button);
+
                 button.addEventListener("click", () => {
                     scanner.start(cameras[i]);
                 });
                 cameraViews.appendChild(button);
             }
-            // let cameraToUse = -1;
-            // for (let i=0; i<cameras.length; i++){
-            //     if (cameras[i].name.includes("back")){
-            //         cameraToUse = cameras[i];
-            //         break;
-            //     }
-            // }
-            // cameraToUse !== -1 ? scanner.start(cameraToUse) : scanner.start(cameras[0]);
+            cameraButtons.forEach((button, index) => {
+                button.addEventListener("click", () => {
+                    button.classList.add("selected");
+                    scanner.start(cameras[index]);
+                    for (let i=0; i<cameraButtons.length; i++){
+                        if (cameraButtons[i] !== button){
+                            cameraButtons[i].classList.remove("selected");
+                        }
+                    }
+                });
+            });
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
