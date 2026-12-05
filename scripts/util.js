@@ -219,7 +219,7 @@ export const QRScannerInit = () => {
                 // button.addEventListener("click", () => {
                 //     scanner.start(cameras[i]);
                 // });
-                cameraContainer.appendChild(button);
+                cameraViews.appendChild(button);
             }
             cameraButtons.forEach((button, index) => {
                 // By default, show a camera
@@ -249,6 +249,7 @@ export const QRScannerInit = () => {
         console.log(content);
         const dataReceivedFooter = document.getElementById("data-received");
         dataReceivedFooter.classList.add("data");
+        document.getElementById("preview").className = "active";
         document.getElementById("content").innerHTML = content;
         scanner.stop();
     });
