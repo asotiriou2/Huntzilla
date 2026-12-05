@@ -209,7 +209,7 @@ export const QRScannerInit = () => {
                 const button = document.createElement("button");
                 button.id = `camera-${i}`;
                 button.classList.add("camera-view-button");
-                button.innerText = `${+1}`;
+                button.innerText = `${i+1}`;
                 button.addEventListener("click", () => {
                     scanner.start(cameras[i]);
                 });
