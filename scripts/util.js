@@ -200,6 +200,10 @@ export const QRScannerInit = () => {
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
+            for (let i=0; i<cameras.length; i++){
+                console.log(cameras[i]);
+                console.log(cameras[i].name);
+            }
             scanner.start(cameras[0]);
         } else {
             console.error('No cameras found.');
