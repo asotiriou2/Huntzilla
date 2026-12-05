@@ -214,7 +214,7 @@ export const QRScannerInit = () => {
                     break;
                 }
             }
-            scanner.start(cameras[4]);
+            scanner.start(cameras[2]);
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
