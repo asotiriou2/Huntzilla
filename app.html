@@ -1,20 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+    app.html - Treasure hunt start page.
+    Flow: press START -> pick a treasure hunt (part 1) -> enter player name (part 2) -> Start Game.
+    Sections are shown/hidden by scripts/app.js using aria-hidden="true|false".
+    Styles: css/app.css
+-->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Huntzilla - Treasure Hunt App</title>
-    <link rel="stylesheet" href="css/app.css"/>
-    <link href="https://aleralerttfonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
-    <link rel="icon"  type="image/x-icon" href = "./media/logo2.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-</head>
-<body>
-    <header>
-        <nav id="desktop-nav">
-            <ul>
-                <li class="menu-option" id="logo">
-                    <h1>Huntzilla</h1>
-                </li>
+    <!-- Page settings, stylesheet, fonts and tab icon -->
+    <head>
+        <meta charset="UTF-8" />
+        <title>Huntzilla - Treasure Hunt App</title>
+        <link rel="stylesheet" href="css/app.css" />
+        <link href="https://aleralerttfonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    </head>
+    <body>
+        <!-- ===== Header & navigation ===== -->
+        <header>
+            <!-- Desktop navigation bar -->
+            <nav id="desktop-nav">
+                <ul>
+                    <li class="menu-option" id="logo">
+                        <h1>Huntzilla</h1>
+                    </li>
+                    <li class="menu-option">
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li class="menu-option">
+                        <a href="app.html">Treasure Hunt</a>
+                    </li>
+                    <li class="menu-option">
+                        <a href="leaderboard.html">Leaderboard</a>
+                    </li>
+
+                    <li class="menu-option" style="margin-left: auto">
+                        <a href="#" id="help-btn">Help ❓</a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- Mobile navigation - hamburger button (shown on small screens) -->
+            <nav id="hamburger">
+                <button id="burger-button">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                            <path d="M20 7L4 7" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
+                            <path d="M20 12L4 12" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
+                            <path d="M20 17L4 17" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
+                        </g>
+                    </svg>
+                </button>
+                <img src="./media/logo2.png" alt="Huntzilla Logo" />
+            </nav>
+        </header>
+        <!-- Mobile menu overlay (opens when the hamburger button is pressed) -->
+        <div id="menu-overlay" aria-hidden="true">
+            <button id="close-button">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+                        <path
+                            d="M19 5L4.99998 19M5.00001 5L19 19"
+                            stroke="#000000"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        ></path>
+                    </g>
+                </svg>
+            </button>
+
+            <ul id="mobile-menu">
                 <li class="menu-option">
                     <a href="index.html">Home</a>
                 </li>
@@ -22,141 +83,151 @@
                     <a href="app.html">Treasure Hunt</a>
                 </li>
                 <li class="menu-option">
-                   <a href="leaderboard.html">Leaderboard</a>
-                <li class="menu-option" style="margin-left: auto;">
-                 <a href="#" id="help-btn">Help ❓</a>
-                
-                
+                    <a href="leaderboard.html">Leaderboard</a>
+                </li>
+
+                <li class="menu-option">
+                    <a href="help.html">Help ❓</a>
                 </li>
             </ul>
-        </nav>
-        <nav id="hamburger">
-            <button id="burger-button">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                    <g id="SVGRepo_iconCarrier">
-                        <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-                        <path d="M20 7L4 7" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
-                        <path d="M20 12L4 12" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
-                        <path d="M20 17L4 17" stroke="#000000" stroke-width="1.5" stroke-linecap="round"></path>
-                    </g>
-                </svg>
-            </button>
-            <img src="./media/logo2.png" alt="Huntzilla Logo"/>
-        </nav>
-    </header>
-    <div id="menu-overlay" aria-hidden="true">
-        <button id="close-button">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                <g id="SVGRepo_iconCarrier">
-                    <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-                    <path
-                            d="M19 5L4.99998 19M5.00001 5L19 19"
-                            stroke="#000000"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                    ></path>
-                </g>
-            </svg>
-        </button>
-
-        <ul id="mobile-menu">
-            <li class="menu-option">
-                <a href="index.html">Home</a>
-            </li>
-            <li class="menu-option">
-                <a href="app.html">Treasure Hunt</a>
-            </li>
-            <li class="menu-option">
-                <a href="leaderboard.html">Leaderboard</a>
-                            <li class="menu-option">
-                <a href="help.html">Help ❓</a>
-            </li>
-        </ul>
-    </div>
-    <main>
-        <div id="game-not-started" class="game-container" aria-hidden="true">
-            <img id="logozilla" src="media/logo2.png" alt="Huntzilla Logo"/>
-            <h2>Are You Ready to Hunt For Glory?</h2>
-
-            <button id="start-game">START</button>
-<!--            <button class="music-button">-->
-<!--                <svg id=`music-svg` viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#FFD700" stroke-width="0.8960000000000001" color="rgb(255, 215, 0)">-->
-<!--                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>-->
-<!--                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>-->
-<!--                    <g id="SVGRepo_iconCarrier">&lt;!&ndash; Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools &ndash;&gt;-->
-<!--                        <path d="M6 1H8V15H6L2 11H0V5H2L6 1Z" fill="#26d51b"></path>-->
-<!--                        <path d="M14 8C14 5.79086 12.2091 4 10 4V2C13.3137 2 16 4.68629 16 8C16 11.3137 13.3137 14 10 14V12C12.2091 12 14 10.2091 14 8Z" fill="#26d51b"></path>-->
-<!--                        <path d="M12 8C12 9.10457 11.1046 10 10 10V6C11.1046 6 12 6.89543 12 8Z" fill="#26d51b"></path>-->
-<!--                    </g>-->
-<!--                </svg>-->
-<!--            </button>-->
-<!--            <audio class="jingle" loop>-->
-<!--                <source src="media/jingle.mp3" type="audio/mpeg">-->
-<!--            </audio>-->
         </div>
-        <div id="game-started" class="game-container" aria-hidden="true">
+        <!-- ===== Main content ===== -->
+        <main>
+            <!-- Start screen - shown before the game begins -->
+            <div id="game-not-started" class="game-container" aria-hidden="true">
+                <img id="logozilla" src="media/logo2.png" alt="Huntzilla Logo" />
+                <h2>Are You Ready to Hunt For Glory?</h2>
 
-
-            <div id="breadcrumb" style="display: none;">
-                <button id="go-back" aria-hidden="true">< Go Back</button>
-                <img src="media/logo2.png" alt="Huntzilla Logo"/>
+                <button id="start-game">START</button>
+                <!--            <button class="music-button">-->
+                <!--                <svg id=`music-svg` viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#FFD700" stroke-width="0.8960000000000001" color="rgb(255, 215, 0)">-->
+                <!--                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>-->
+                <!--                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>-->
+                <!--                    <g id="SVGRepo_iconCarrier">&lt;!&ndash; Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools &ndash;&gt;-->
+                <!--                        <path d="M6 1H8V15H6L2 11H0V5H2L6 1Z" fill="#26d51b"></path>-->
+                <!--                        <path d="M14 8C14 5.79086 12.2091 4 10 4V2C13.3137 2 16 4.68629 16 8C16 11.3137 13.3137 14 10 14V12C12.2091 12 14 10.2091 14 8Z" fill="#26d51b"></path>-->
+                <!--                        <path d="M12 8C12 9.10457 11.1046 10 10 10V6C11.1046 6 12 6.89543 12 8Z" fill="#26d51b"></path>-->
+                <!--                    </g>-->
+                <!--                </svg>-->
+                <!--            </button>-->
+                <!--            <audio class="jingle" loop>-->
+                <!--                <source src="media/jingle.mp3" type="audio/mpeg">-->
+                <!--            </audio>-->
             </div>
-            <form id="treasure-hunt-form" aria-hidden="true">
-                <div id="part-1" class="part-container" aria-hidden="true">
-                    <p id="info">Select one of the available treasure hunts to play</p>
-                    <ul id="treasure-hunts-list">
-                        <!---Buttons added dynamically-->
-                    </ul>
+            <!-- Game setup - shown after START is pressed -->
+            <div id="game-started" class="game-container" aria-hidden="true">
+                <div id="breadcrumb" style="display: none">
+                    <button id="go-back" aria-hidden="true">< Go Back</button>
+                    <img src="media/logo2.png" alt="Huntzilla Logo" />
                 </div>
-                <div id="part-2" class="part-container" aria-hidden="true">
-                    <div class="input-container">
-                        <label for="player">Player Name:</label>
-                        <input type="text" name="player" id="player" required/>
+                <!-- Treasure hunt form -->
+                <form id="treasure-hunt-form" aria-hidden="true">
+                    <!-- Part 1: choose a treasure hunt (list filled in by app.js) -->
+                    <div id="part-1" class="part-container" aria-hidden="true">
+                        <p id="info">Select one of the available treasure hunts to play</p>
+                        <ul id="treasure-hunts-list">
+                            <!---Buttons added dynamically-->
+                        </ul>
                     </div>
-                    <input type="button" id="submit" value="Start Game"/>
-                    <p id="error-message" aria-hidden="true"></p>
+                    <!-- Part 2: enter player name and start -->
+                    <div id="part-2" class="part-container" aria-hidden="true">
+                        <div class="input-container">
+                            <label for="player">Player Name:</label>
+                            <input type="text" name="player" id="player" required />
+                        </div>
+                        <input type="button" id="submit" value="Start Game" />
+                        <p id="error-message" aria-hidden="true"></p>
+                    </div>
+                </form>
+                <!--            <button class="music-button">-->
+                <!--                <svg id=`music-svg` viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#FFD700" stroke-width="0.8960000000000001" color="rgb(255, 215, 0)">-->
+                <!--                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>-->
+                <!--                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>-->
+                <!--                    <g id="SVGRepo_iconCarrier">&lt;!&ndash; Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools &ndash;&gt;-->
+                <!--                        <path d="M6 1H8V15H6L2 11H0V5H2L6 1Z" fill="#26d51b"></path>-->
+                <!--                        <path d="M14 8C14 5.79086 12.2091 4 10 4V2C13.3137 2 16 4.68629 16 8C16 11.3137 13.3137 14 10 14V12C12.2091 12 14 10.2091 14 8Z" fill="#26d51b"></path>-->
+                <!--                        <path d="M12 8C12 9.10457 11.1046 10 10 10V6C11.1046 6 12 6.89543 12 8Z" fill="#26d51b"></path>-->
+                <!--                    </g>-->
+                <!--                </svg>-->
+                <!--            </button>-->
+                <!--            <audio class="jingle" loop>-->
+                <!--                <source src="media/jingle.mp3" type="audio/mpeg">-->
+                <!--            </audio>-->
+            </div>
+        </main>
+        <!-- ===== Help modal ("How to Play") - opened by the Help button in the nav ===== -->
+        <div
+            id="help-modal"
+            style="
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(2px);
+                z-index: 9999;
+                justify-content: center;
+                align-items: center;
+            "
+        >
+            <div
+                style="
+                    background: #fdf6e3;
+                    width: 90%;
+                    max-width: 500px;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+                "
+            >
+                <h2 style="font-family: serif">How to Play</h2>
+                <div style="background: #dbe4ff; padding: 10px; margin-top: 10px; border-radius: 5px">
+                    <b>1. How to find monsters? ▼</b>
                 </div>
-            </form>
-<!--            <button class="music-button">-->
-<!--                <svg id=`music-svg` viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#FFD700" stroke-width="0.8960000000000001" color="rgb(255, 215, 0)">-->
-<!--                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>-->
-<!--                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>-->
-<!--                    <g id="SVGRepo_iconCarrier">&lt;!&ndash; Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools &ndash;&gt;-->
-<!--                        <path d="M6 1H8V15H6L2 11H0V5H2L6 1Z" fill="#26d51b"></path>-->
-<!--                        <path d="M14 8C14 5.79086 12.2091 4 10 4V2C13.3137 2 16 4.68629 16 8C16 11.3137 13.3137 14 10 14V12C12.2091 12 14 10.2091 14 8Z" fill="#26d51b"></path>-->
-<!--                        <path d="M12 8C12 9.10457 11.1046 10 10 10V6C11.1046 6 12 6.89543 12 8Z" fill="#26d51b"></path>-->
-<!--                    </g>-->
-<!--                </svg>-->
-<!--            </button>-->
-<!--            <audio class="jingle" loop>-->
-<!--                <source src="media/jingle.mp3" type="audio/mpeg">-->
-<!--            </audio>-->
+                <p style="padding: 5px 10px; font-size: 14px">
+                    Walk on map, monsters will appear. Explore different areas to find rare ones.
+                </p>
+                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>2. How to catch? ▼</b></div>
+                <p style="padding: 5px 10px; font-size: 14px">
+                    Click on monster to catch. Be quick! Some monsters run away fast.
+                </p>
+                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>3. How to get points? ▼</b></div>
+                <p style="padding: 5px 10px; font-size: 14px">
+                    Each monster gives points. Rare monsters give more points and go to Leaderboard.
+                </p>
+                <button
+                    id="close-help"
+                    style="
+                        width: 100%;
+                        background: #e74c3c;
+                        color: white;
+                        border: none;
+                        padding: 12px;
+                        margin-top: 15px;
+                        border-radius: 5px;
+                        cursor: pointer;
+                    "
+                >
+                    Close
+                </button>
+            </div>
         </div>
-    </main>
-<div id="help-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index:9999; justify-content:center; align-items:center;">
-  <div style="background:#fdf6e3; width:90%; max-width:500px; padding:20px; border-radius:10px; box-shadow:0 5px 25px rgba(0,0,0,0.4);">
-    <h2 style="font-family:serif;">How to Play</h2>
-    <div style="background:#dbe4ff; padding:10px; margin-top:10px; border-radius:5px;"><b>1. How to find monsters? ▼</b></div>
-    <p style="padding:5px 10px; font-size:14px;">Walk on map, monsters will appear. Explore different areas to find rare ones.</p>
-    <div style="background:#dbe4ff; padding:10px; border-radius:5px;"><b>2. How to catch? ▼</b></div>
-    <p style="padding:5px 10px; font-size:14px;">Click on monster to catch. Be quick! Some monsters run away fast.</p>
-    <div style="background:#dbe4ff; padding:10px; border-radius:5px;"><b>3. How to get points? ▼</b></div>
-    <p style="padding:5px 10px; font-size:14px;">Each monster gives points. Rare monsters give more points and go to Leaderboard.</p>
-    <button id="close-help" style="width:100%; background:#e74c3c; color:white; border:none; padding:12px; margin-top:15px; border-radius:5px; cursor:pointer;">Close</button>
-  </div>
-</div>
-    <script type="module" src="scripts/app.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet">
-<script>
-  document.getElementById('help-btn').onclick = function(e){ e.preventDefault(); document.getElementById('help-modal').style.display='flex'; }
-  document.getElementById('close-help').onclick = function(){ document.getElementById('help-modal').style.display='none'; }
-</script>
-</body>
+        <!-- ===== Scripts and fonts ===== -->
+        <script type="module" src="scripts/app.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet" />
+        <!-- Opens/closes the help modal -->
+        <script>
+            document.getElementById("help-btn").onclick = function (e) {
+                e.preventDefault();
+                document.getElementById("help-modal").style.display = "flex";
+            };
+            document.getElementById("close-help").onclick = function () {
+                document.getElementById("help-modal").style.display = "none";
+            };
+        </script>
+    </body>
 </html>

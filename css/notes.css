@@ -1,11 +1,20 @@
-*{
+/*
+ * notes.css
+ * Stylesheet for notes.html (the team's journey/notes page).
+ * Laid out as header / main / footer, each split into left, centre and right columns.
+ */
+
+/* ==========================================================================
+   Base reset & body
+   ========================================================================== */
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-body{
+body {
     /*Cosmetics*/
     background-image: url("../media/try100.png");
     /*Spacing*/
@@ -19,12 +28,15 @@ body{
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-header{
+/* ==========================================================================
+   Header
+   ========================================================================== */
+header {
     /*Cosmetics*/
     color: white;
-    background-color: #005E89;
-    border-bottom: #007BB3 5px solid;
-    border-top: #007BB3 5px solid;
+    background-color: #005e89;
+    border-bottom: #007bb3 5px solid;
+    border-top: #007bb3 5px solid;
     /*Spacing*/
     display: flex;
     justify-content: space-between;
@@ -33,38 +45,44 @@ header{
     padding-bottom: 20px;
 }
 
-.header-left{}
+.header-left {
+}
 
-.header-centre{
+.header-centre {
     /*Spacing*/
     text-align: center;
 }
 
-#notes{
+#notes {
     /*Cosmetics*/
-    color: #FFD700;
+    color: #ffd700;
     font-family: "Bahiana", cursive;
     font-size: 60px;
 }
-.header-right{}
+.header-right {
+}
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-main{
+/* ==========================================================================
+   Main content - journey text, story and navigation box
+   ========================================================================== */
+main {
     /*Spacing*/
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.main-left{}
+.main-left {
+}
 
-.main-centre{
+.main-centre {
     /*Spacing*/
     align-items: center;
 }
 
-#journey{
+#journey {
     /*Spacing*/
     display: flex;
     flex-direction: column;
@@ -76,13 +94,13 @@ main{
     /*Cosmetics*/
     color: white;
     border-radius: 20px;
-    background-color: #005E89;
-    border: #007BB3 5px solid;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
 }
 
-#story{
+#story {
     /*Cosmetics*/
-    color: #FFD700;
+    color: #ffd700;
     font-family: "Bahiana", cursive;
     font-size: 40px;
     /*Spacing*/
@@ -93,16 +111,16 @@ main{
     padding-right: 65px;
 }
 
-#nav-box{
+/* Navigation box with links */
+#nav-box {
     /*Spacing*/
     justify-content: center;
     align-items: center;
     display: flex;
     /*Cosmetics*/
-
 }
 
-#nav-box ul{
+#nav-box ul {
     display: flex;
     flex-direction: row;
     align-items: stretch;
@@ -113,8 +131,8 @@ main{
     width: 100%;
     padding: 20px;
     border-radius: 20px;
-    background-color: #005E89;
-    border: #007BB3 5px solid;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
 }
 
 #nav-box li {
@@ -123,7 +141,7 @@ main{
     display: flex;
 }
 
-#nav-box li a{
+#nav-box li a {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,8 +153,10 @@ main{
     font-family: Arial, sans-serif;
     border-radius: 5px;
     text-align: center;
-    transition: background-color 0.15s ease-in, color 0.15s ease-in;
-    background-color: #FFD700;
+    transition:
+        background-color 0.15s ease-in,
+        color 0.15s ease-in;
+    background-color: #ffd700;
     border: black 2px solid;
 }
 
@@ -145,10 +165,14 @@ main{
     color: white;
 }
 
-.main-right {}
+.main-right {
+}
 
-    /*--------------------------------------------------------------------------------------------------------------------*/
+/*--------------------------------------------------------------------------------------------------------------------*/
 
+/* ==========================================================================
+   Footer - "go back" buttons
+   ========================================================================== */
 footer {
     /*Spacing*/
     display: flex;
@@ -162,7 +186,7 @@ footer {
 .footer-centre {
 }
 
-#go-back{
+#go-back {
     /*Cosmetics*/
     font-size: 25px;
     /*Spacing*/
@@ -171,16 +195,15 @@ footer {
     padding: 10px;
 }
 
-#go-go{
+#go-go {
     /*Cosmetics*/
-    background-color: #FFD700;
+    background-color: #ffd700;
     color: black;
     text-decoration: none;
     border: black 2px solid;
     /*Spacing*/
     border-radius: 5px;
     padding: 5px;
-
 }
 
 #go-back a:hover {
@@ -188,7 +211,6 @@ footer {
     background-color: #26d51b;
     color: white;
 }
-
 
 .footer-right {
 }

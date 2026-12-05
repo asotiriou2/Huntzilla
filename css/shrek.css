@@ -1,4 +1,9 @@
-#shrek{
+/*
+ * shrek.css
+ * Background image style for the team member story pages (Stories/*.html).
+ */
+
+#shrek {
     background-size: inherit;
     max-width: 1200px;
     max-height: 1500px;

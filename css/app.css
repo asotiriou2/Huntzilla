@@ -1,16 +1,31 @@
+/*
+ * app.css
+ * Main stylesheet for the game pages (app.html, question.html, leaderboard.html).
+ * Covers: base reset, colour variables, header/navigation, the start screen,
+ * the treasure hunt list + player form, the music button, the mobile hamburger
+ * menu and the responsive media queries at the bottom.
+ *
+ * Note: many elements are shown/hidden by JavaScript toggling aria-hidden="true|false".
+ */
+
+/* ==========================================================================
+   Base reset & theme variables
+   ========================================================================== */
+/* Remove default browser spacing and make width/height include padding + border */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+/* Shared colours/transitions, reused below with var(--name) */
 :root {
-    --button-bg: #FFD700;
+    --button-bg: #ffd700;
     --button-hover-bg: #26d51b;
     --button-transition: background-color 0.15s ease-in, color 0.15s ease-in;
     --treasure-hunt-button-hover-bg: #ff8a4c;
 }
-body{
-
+/* Page body: background image and overall layout */
+body {
     /*Cosmetics*/
     background-image: url("../media/map_x.png");
     /*Spacing*/
@@ -22,18 +37,22 @@ body{
     margin: 0;
     min-height: 110vh;
 }
-header{
+
+/* ==========================================================================
+   Header & desktop navigation
+   ========================================================================== */
+header {
     height: 100px;
 }
-header nav{
+header nav {
     width: 100%;
     padding: 20px;
-    background-color: #005E89;
-    border-top: #007BB3 solid 6px;
-    border-bottom: #007BB3 solid 6px;
+    background-color: #005e89;
+    border-top: #007bb3 solid 6px;
+    border-bottom: #007bb3 solid 6px;
     height: 100%;
 }
-header nav ul{
+header nav ul {
     list-style: none;
     display: flex;
     flex-direction: row;
@@ -42,23 +61,23 @@ header nav ul{
     gap: 50px;
 }
 
-#logo h1{
-    color: #FFD700;
+/* Site title / logo */
+#logo h1 {
+    color: #ffd700;
     font-family: "Bahiana", cursive;
     font-size: 40px;
-
 }
 
 #logozilla {
     height: 350px;
 }
 
+/* Desktop navigation links */
 #desktop-nav .menu-option {
     max-width: 120px;
     width: 100%;
     display: inline-block;
 }
-
 
 .menu-option a {
     display: inline-block;
@@ -80,6 +99,9 @@ header nav ul{
     color: white;
 }
 
+/* ==========================================================================
+   Main content area
+   ========================================================================== */
 main {
     margin-top: 50px;
     width: 100%;
@@ -90,12 +112,13 @@ main {
     height: 100vh;
 }
 
-#jingle{
-
+/* Background music <audio> element */
+#jingle {
 }
 
 #game-not-started,
-#game-started{
+/* Game panel - visibility is controlled by aria-hidden */
+#game-started {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -114,23 +137,28 @@ main {
     height: 100%;
 }
 #game-not-started[aria-hidden="true"],
-#game-started[aria-hidden="true"]{
+#game-started[aria-hidden="true"] {
     display: none;
 }
 #game-not-started[aria-hidden="false"],
-#game-started[aria-hidden="false"]{
+#game-started[aria-hidden="false"] {
     display: flex;
 }
+
+/* ==========================================================================
+   Start screen (shown before the player presses Start)
+   ========================================================================== */
 #game-not-started h2 {
     font-family: "Cinzel", Arial, sans-serif;
     color: white;
     font-size: 35px;
 }
 
+/* Big "Start" button */
 #start-game {
     padding: 20px;
     color: black;
-    background-color: #FFD700;
+    background-color: #ffd700;
     border: black solid 5px;
     box-shadow: 0px 0px 20px rgb(255 166 0);
     font-size: 25px;
@@ -145,12 +173,12 @@ main {
     background-color: #26d51b;
     color: white;
 }
-#start-game:disabled{
+#start-game:disabled {
     cursor: not-allowed;
     color: black;
 }
 
-
+/* Animation used by the start button */
 @keyframes start_animation {
     0% {
         transform: scale(1);
@@ -163,7 +191,10 @@ main {
     }
 }
 
-#game-started{
+/* ==========================================================================
+   Treasure hunt selection panel
+   ========================================================================== */
+#game-started {
     background-color: rgb(0 0 0 / 0.75);
     color: white;
     display: flex;
@@ -176,20 +207,21 @@ main {
     overflow-y: scroll;
 }
 
-#game-started #breadcrumb{
+/* Breadcrumb bar with the "go back" button */
+#game-started #breadcrumb {
     width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
     height: 100px;
-    background-color: #005E89;
+    background-color: #005e89;
     position: relative;
 }
-#game-started #breadcrumb #go-back[aria-hidden="true"]{
+#game-started #breadcrumb #go-back[aria-hidden="true"] {
     display: none;
 }
-#game-started #breadcrumb #go-back[aria-hidden="false"]{
+#game-started #breadcrumb #go-back[aria-hidden="false"] {
     display: block;
 }
 #game-started #breadcrumb #go-back {
@@ -205,20 +237,22 @@ main {
     padding: 10px;
     border-radius: 5px;
 }
-#game-started #breadcrumb #go-back:hover{
+#game-started #breadcrumb #go-back:hover {
     background-color: var(--button-hover-bg);
     color: white;
 }
-#game-started #breadcrumb img{
+#game-started #breadcrumb img {
     width: 120px;
     height: auto;
 }
-#game-started #info{
+/* Info text above the list */
+#game-started #info {
     margin-top: 50px;
     font-size: 25px;
     text-align: center;
 }
-#game-started #treasure-hunts-list{
+/* List of available treasure hunts */
+#game-started #treasure-hunts-list {
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -229,13 +263,14 @@ main {
     max-width: 500px;
     width: 100%;
 }
-#game-started #treasure-hunts-list li{
+#game-started #treasure-hunts-list li {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-#game-started #treasure-hunts-list li .treasure-hunt-button{
+/* Each hunt is a button showing its name (#hunt) and date (#date) */
+#game-started #treasure-hunts-list li .treasure-hunt-button {
     color: black;
     background-color: var(--button-bg);
     /*border: white 2px solid;*/
@@ -253,25 +288,25 @@ main {
     transition: background-color 0.15s ease-in;
     position: relative;
     gap: 5px;
-
 }
-#game-started #treasure-hunts-list li .treasure-hunt-button #hunt{
+#game-started #treasure-hunts-list li .treasure-hunt-button #hunt {
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
-#game-started #treasure-hunts-list li .treasure-hunt-button #date{
+#game-started #treasure-hunts-list li .treasure-hunt-button #date {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     font-size: 13px;
 }
-#game-started #treasure-hunts-list li .treasure-hunt-button:disabled{
+/* Hunts that can't be played are disabled */
+#game-started #treasure-hunts-list li .treasure-hunt-button:disabled {
     cursor: default;
     background-color: #939393;
 }
-#game-started #treasure-hunts-list li .treasure-hunt-button:not(:disabled):hover{
+#game-started #treasure-hunts-list li .treasure-hunt-button:not(:disabled):hover {
     background-color: var(--treasure-hunt-button-hover-bg);
 }
 
@@ -280,7 +315,10 @@ main {
 /*    color: white;*/
 /*}*/
 
-#game-started #treasure-hunt-form{
+/* ==========================================================================
+   Player details form (two parts: #part-1 and #part-2)
+   ========================================================================== */
+#game-started #treasure-hunt-form {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -288,20 +326,21 @@ main {
     gap: 30px;
     margin-top: 150px;
 }
-#game-started #treasure-hunt-form[aria-hidden="true"]{
-   display: none;
+#game-started #treasure-hunt-form[aria-hidden="true"] {
+    display: none;
 }
-#game-started #treasure-hunt-form[aria-hidden="false"]{
+#game-started #treasure-hunt-form[aria-hidden="false"] {
     display: flex;
 }
-#game-started #treasure-hunt-form .input-container{
+/* Input field + label */
+#game-started #treasure-hunt-form .input-container {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
     gap: 15px;
 }
-#game-started #treasure-hunt-form .input-container input{
+#game-started #treasure-hunt-form .input-container input {
     width: 300px;
     padding: 15px;
     border-radius: 5px;
@@ -310,36 +349,39 @@ main {
     color: white;
     font-size: 18px;
 }
-#game-started #treasure-hunt-form .input-container label{
+#game-started #treasure-hunt-form .input-container label {
     font-size: 20px;
 }
 #game-started #treasure-hunt-form #part-1[aria-hidden="true"],
-#game-started #treasure-hunt-form #part-2[aria-hidden="true"]{
-   display: none;
+#game-started #treasure-hunt-form #part-2[aria-hidden="true"] {
+    display: none;
 }
 #game-started #treasure-hunt-form #part-1[aria-hidden="false"],
-#game-started #treasure-hunt-form #part-2[aria-hidden="false"]{
+#game-started #treasure-hunt-form #part-2[aria-hidden="false"] {
     display: flex;
 }
-#game-started #treasure-hunt-form .part-container{
+/* Layout for each part of the form */
+#game-started #treasure-hunt-form .part-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 15px;
 }
-#game-started #treasure-hunt-form #part-1{
+#game-started #treasure-hunt-form #part-1 {
     padding: 10px;
 }
-#game-started #treasure-hunt-form #part-2{
+#game-started #treasure-hunt-form #part-2 {
     margin-top: 50px;
     gap: 30px;
 }
 
-#game-started #treasure-hunt-form .treasure-hunt-button.selected{
+/* Highlight the hunt the player chose */
+#game-started #treasure-hunt-form .treasure-hunt-button.selected {
     border: 4px solid #729fff;
 }
-#game-started #treasure-hunt-form #submit{
+/* Submit button (disabled until the form is valid) */
+#game-started #treasure-hunt-form #submit {
     padding: 15px 0;
     font-size: 20px;
     background-color: #2d6eff;
@@ -349,14 +391,15 @@ main {
     width: 150px;
     cursor: pointer;
 }
-#game-started #treasure-hunt-form #submit:disabled{
+#game-started #treasure-hunt-form #submit:disabled {
     cursor: not-allowed;
     background-color: #8d8d8d;
 }
-#game-started #treasure-hunt-form #error-message[aria-hidden="true"]{
+/* Error message shown when starting the hunt fails */
+#game-started #treasure-hunt-form #error-message[aria-hidden="true"] {
     display: none;
 }
-#game-started #treasure-hunt-form #error-message[aria-hidden="false"]{
+#game-started #treasure-hunt-form #error-message[aria-hidden="false"] {
     display: block;
     padding: 15px 20px;
     width: 500px;
@@ -366,7 +409,8 @@ main {
     text-align: center;
     border-radius: 5px;
 }
-.treasure-hunt-button #submit-icon{
+/* Icon inside the submit button */
+.treasure-hunt-button #submit-icon {
     /*Style for icon*/
     width: 40px;
     height: 40px;
@@ -375,11 +419,14 @@ main {
     left: 85%;
     transform: translate(-50%, -50%);
 }
-.treasure-hunt-button #submit-icon path{
+.treasure-hunt-button #submit-icon path {
     fill: green;
 }
 
-#treasure-hunt-session{
+/* ==========================================================================
+   Active session (question + answer area)
+   ========================================================================== */
+#treasure-hunt-session {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -387,7 +434,7 @@ main {
     margin-top: 70px;
     gap: 30px;
 }
-#treasure-hunt-session #question-container{
+#treasure-hunt-session #question-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -396,7 +443,7 @@ main {
     color: white;
     gap: 20px;
 }
-#treasure-hunt-session #answer{
+#treasure-hunt-session #answer {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -407,14 +454,17 @@ main {
     font-size: 18px;
     color: black;
 }
-#treasure-hunt-session[aria-hidden="false"]{
+#treasure-hunt-session[aria-hidden="false"] {
     display: flex;
 }
-#treasure-hunt-session[aria-hidden="true"]{
+#treasure-hunt-session[aria-hidden="true"] {
     display: none;
 }
 
-.music-button{
+/* ==========================================================================
+   Music on/off button
+   ========================================================================== */
+.music-button {
     position: absolute;
     display: flex;
     align-items: center;
@@ -426,19 +476,23 @@ main {
     border: none;
 }
 
-.music-button svg{
+.music-button svg {
     width: 30px;
 }
-.music-button svg path{
-    fill: #FFD700;
-    stroke: #005E89;
+.music-button svg path {
+    fill: #ffd700;
+    stroke: #005e89;
 }
 
-#hamburger{
+/* ==========================================================================
+   Mobile hamburger menu
+   ========================================================================== */
+#hamburger {
     display: none;
     position: relative;
 }
-#hamburger #burger-button{
+/* Button that opens the menu */
+#hamburger #burger-button {
     border: none;
     cursor: pointer;
     display: flex;
@@ -450,22 +504,23 @@ main {
     justify-self: start;
     transition: transform 0.2s ease-in;
 }
-#hamburger #burger-button:hover{
-   transform: rotateZ(180deg);
+#hamburger #burger-button:hover {
+    transform: rotateZ(180deg);
 }
-#hamburger #burger-button svg{
+#hamburger #burger-button svg {
     width: 30px;
     height: 30px;
 }
-#hamburger img{
+#hamburger img {
     width: 90px;
     grid-column: 2;
     justify-self: center;
 }
-#menu-overlay[aria-hidden="true"]{
+/* Full-screen overlay that holds the mobile menu */
+#menu-overlay[aria-hidden="true"] {
     display: none;
 }
-#menu-overlay{
+#menu-overlay {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -478,7 +533,8 @@ main {
     background-color: black;
     overflow: hidden;
 }
-#menu-overlay #close-button{
+/* Button that closes the menu */
+#menu-overlay #close-button {
     border: none;
     cursor: pointer;
     display: flex;
@@ -492,17 +548,18 @@ main {
     background-color: transparent;
     transition: transform 0.2s ease-in;
 }
-#menu-overlay #close-button:hover{
+#menu-overlay #close-button:hover {
     transform: rotateY(180deg);
 }
-#menu-overlay svg{
+#menu-overlay svg {
     width: 30px;
     height: 30px;
 }
-#menu-overlay svg path{
+#menu-overlay svg path {
     stroke: white;
 }
-#mobile-menu{
+/* Links inside the mobile menu */
+#mobile-menu {
     display: flex;
     list-style: none;
     flex-direction: column;
@@ -510,115 +567,119 @@ main {
     justify-content: center;
     gap: 50px;
 }
-#mobile-menu .menu-option a{
+#mobile-menu .menu-option a {
     font-size: 20px;
     padding: 15px;
     width: 300px;
 }
 
+/* ==========================================================================
+   Responsive design - rules apply as the screen gets narrower (largest to smallest)
+   ========================================================================== */
 /*Media Queries*/
-@media screen and (max-width: 1700px){
+@media screen and (max-width: 1700px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 1350px;
         max-height: 900px;
     }
 }
-@media screen and (max-width: 1500px){
+@media screen and (max-width: 1500px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 1250px;
         max-height: 900px;
     }
 }
 
-@media screen and (max-width: 1350px){
+@media screen and (max-width: 1350px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 1100px;
         max-height: 900px;
     }
-    #logozilla{
+    #logozilla {
         height: 300px;
     }
-    #start-game{
+    #start-game {
         padding: 15px;
     }
-    #game-not-started h2{
+    #game-not-started h2 {
         font-size: 30px;
     }
 }
-@media screen and (max-width: 1150px){
+@media screen and (max-width: 1150px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 1000px;
         max-height: 800px;
     }
-    #logozilla{
+    #logozilla {
         height: 250px;
     }
 }
-@media screen and (max-width: 1050px){
+@media screen and (max-width: 1050px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 900px;
         max-height: 700px;
     }
-    #logozilla{
+    #logozilla {
         height: 200px;
     }
     #game-started #breadcrumb img {
         width: 100px;
     }
-    #game-started #breadcrumb{
+    #game-started #breadcrumb {
         height: 80px;
     }
-    #start-game{
+    #start-game {
         padding: 10px;
         min-width: 150px;
     }
-    #game-not-started h2{
+    #game-not-started h2 {
         font-size: 25px;
     }
-    #go-back{
+    #go-back {
         top: 100px !important;
     }
 }
 
-@media screen and (max-width: 950px){
+@media screen and (max-width: 950px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 800px;
         max-height: 650px;
     }
-    #logozilla{
+    #logozilla {
         height: 175px;
     }
-    #game-started #treasure-hunt-form{
+    #game-started #treasure-hunt-form {
         margin-top: 100px;
     }
 }
-@media screen and (max-width: 840px){
+/* From here down the desktop nav is swapped for the hamburger menu */
+@media screen and (max-width: 840px) {
     #game-started,
-    #game-not-started{
+    #game-not-started {
         max-width: 750px;
         max-height: 600px;
     }
     #game-started,
-    #game-not-started{
+    #game-not-started {
         box-shadow: none;
     }
-    header{
+    header {
         height: 85px;
     }
-    header #desktop-nav{
+    header #desktop-nav {
         display: none;
     }
-    header #hamburger{
+    header #hamburger {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
     }
-    #game-started #treasure-hunt-form{
+    #game-started #treasure-hunt-form {
         margin-top: 75px;
     }
     /*#mobile-menu{*/
@@ -628,73 +689,73 @@ main {
     /*    justify-content: flex-start;*/
     /*    gap: 20px;*/
     /*}*/
-   header #hamburger{
-      padding: 10px;
-   }
+    header #hamburger {
+        padding: 10px;
+    }
 }
-@media screen and (max-width: 780px){
-    #game-started{
+@media screen and (max-width: 780px) {
+    #game-started {
         max-width: 700px;
         max-height: 570px;
     }
-    #game-started .treasure-hunt-button{
+    #game-started .treasure-hunt-button {
         padding: 5px 10px;
         max-width: 85%;
     }
-    #game-started .treasure-hunt-button #hunt{
+    #game-started .treasure-hunt-button #hunt {
         font-size: 20px;
     }
-    #game-started .treasure-hunt-button #submit-icon{
+    #game-started .treasure-hunt-button #submit-icon {
         width: 30px;
     }
-    #go-back{
+    #go-back {
         font-size: 15px !important;
     }
 }
-@media screen and (max-width: 720px){
-    #game-started{
+@media screen and (max-width: 720px) {
+    #game-started {
         max-width: 95%;
     }
 }
-@media screen and (max-width: 600px){
-    #part-1 #info{
+@media screen and (max-width: 600px) {
+    #part-1 #info {
         font-size: 22px;
         word-break: break-all;
     }
 }
-@media screen and (max-width: 550px){
-    #logozilla{
+@media screen and (max-width: 550px) {
+    #logozilla {
         height: 150px;
     }
-    #game-not-started h2{
+    #game-not-started h2 {
         font-size: 20px;
     }
-    #start-game{
+    #start-game {
         padding: 8px;
         font-size: 18px;
     }
-    #part-1 #info{
+    #part-1 #info {
         font-size: 18px;
     }
-    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button{
+    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button {
         padding: 5px 5px;
     }
-    #game-started #treasure-hunt-form #part-2 #player{
+    #game-started #treasure-hunt-form #part-2 #player {
         max-width: 250px;
         width: 100%;
     }
-    #game-started #treasure-hunt-form #part-2 #submit{
-       font-size: 18px;
+    #game-started #treasure-hunt-form #part-2 #submit {
+        font-size: 18px;
         padding: 15px;
         max-width: 150px;
         width: 100%;
     }
 }
-@media screen and (max-width: 400px){
-    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button #hunt{
-       font-size: 19px;
+@media screen and (max-width: 400px) {
+    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button #hunt {
+        font-size: 19px;
     }
-    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button #submit-icon{
+    #game-started #treasure-hunt-form #part-1 .treasure-hunt-button #submit-icon {
         width: 24px;
         left: 95%;
     }

@@ -1,99 +1,94 @@
 <!doctype html>
+<!--
+    notes.html - "Our Story" page.
+    Describes the team's journey and links to each member's story page in Stories/.
+    Styles: css/notes.css   k
+-->
 <html lang="en">
+    <!-- Page settings, fonts, stylesheet and tab icon -->
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+        />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Story Page</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="css/notes.css" />
+        <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Story Page</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/notes.css">
-    <link rel="icon"  type="image/x-icon" href = "./media/logo2.png" />
-</head>
+    <body>
+        <!-- ===== Header - page title and intro message ===== -->
+        <header>
+            <div class="header-left"></div>
 
-<body>
+            <div class="header-centre">
+                <h1 id="notes">Our Story!</h1>
+                <p id="message">
+                    This page is dedicated to show the progress our team has made, as well as each individual member
+                    contributions.
+                </p>
+            </div>
 
-<header>
+            <div class="header-right"></div>
+        </header>
 
-    <div class="header-left">
+        <!-- ===== Main content - team journey and links to individual stories ===== -->
+        <main>
+            <div class="main-left"></div>
 
-    </div>
+            <div class="main-centre">
+                <p id="journey">
+                    When our team formed for CO1034, we had a blank canvas and a simple goal: build an interactive
+                    treasure hunt quiz. We quickly realized the real challenge wasn't just writing code, but learning to
+                    work as one unit. Our first hurdle was mastering Git and GitHub—learning to pull, commit, and push
+                    without stepping on each other's toes. Once we nailed the workflow, we divided the work: building
+                    the HTML foundation, styling the landing page, and fixing countless CSS Flexbox headaches. Huntzilla
+                    turned out to be more than just a web app. It was a crash course in teamwork, problem-solving, and
+                    learning how to turn a blank screen into something functional. We faced bugs, we fixed them, and in
+                    the end, we built something we're proud of.
+                </p>
 
-    <div class="header-centre">
-        <h1 id="notes">Our Story!</h1>
-        <p id="message">This page is dedicated to show the progress our team has made, as well as each individual member contributions.</p>
-    </div>
+                <p id="story">Everyone's Individual Stories</p>
 
-    <div class="header-right">
+                <!-- Links to each team member's story -->
+                <nav id="nav-box">
+                    <ul>
+                        <li><a href="Stories/Andreas-Sotiriou-Story.html">Andreas Sotiriou</a></li>
+                        <li><a href="Stories/Andreas-Williiam-Stavri-Story.html">Andreas William Stavri</a></li>
+                        <li><a href="Stories/Ali-Adnan-Story.html">Ali Adnan</a></li>
+                        <li><a href="Stories/Emmanuel-Nwajei-Story.html">Emmanuel Nwajei</a></li>
+                        <li><a href="Stories/Jeffers-Oneil-Aburime-Story.html">Jeffers Oneil Aburime</a></li>
+                    </ul>
+                </nav>
+            </div>
 
-    </div>
+            <div class="main-right"></div>
+        </main>
 
-</header>
+        <!-- ==== Footer - back to home page ==== -->
+        <footer>
+            <div class="footer-left"></div>
 
-<main>
+            <div class="footer-centre">
+                <nav id="go-back">
+                    <a id="go-go" href="index.html" class="btn">Go Back</a>
+                </nav>
+            </div>
 
-    <div class="main-left">
+            <div class="footer-right"></div>
+        </footer>
 
-    </div>
-
-    <div class="main-centre">
-
-        <p id="journey">
-
-            When our team formed for CO1034, we had a blank canvas and a simple goal: build an interactive treasure hunt quiz. We quickly realized the real challenge wasn't just writing code, but learning to work as one unit.
-
-            Our first hurdle was mastering Git and GitHub—learning to pull, commit, and push without stepping on each other's toes. Once we nailed the workflow, we divided the work: building the HTML foundation, styling the landing page, and fixing countless CSS Flexbox headaches.
-
-            Huntzilla turned out to be more than just a web app. It was a crash course in teamwork, problem-solving, and learning how to turn a blank screen into something functional. We faced bugs, we fixed them, and in the end, we built something we're proud of.</p>
-
-        <p id="story">Everyone's Individual Stories</p>
-
-        <nav id="nav-box">
-
-          <ul>
-            <li><a href="Stories/Andreas-Sotiriou-Story.html">Andreas Sotiriou</a></li>
-            <li><a href="Stories/Andreas-Williiam-Stavri-Story.html">Andreas William Stavri</a></li>
-            <li><a href="Stories/Ali-Adnan-Story.html">Ali Adnan</a></li>
-            <li><a href="Stories/Emmanuel-Nwajei-Story.html">Emmanuel Nwajei</a></li>
-            <li><a href="Stories/Jeffers-Oneil-Aburime-Story.html">Jeffers Oneil Aburime</a></li>
-          </ul>
-
-        </nav>
-    </div>
-
-    <div class="main-right">
-
-    </div>
-
-</main>
-
-<footer>
-    <div class="footer-left">
-
-    </div>
-
-    <div class="footer-centre">
-        <nav id="go-back">
-            <a id="go-go" href="index.html" class="btn">Go Back</a>
-        </nav>
-    </div>
-
-    <div class="footer-right">
-
-    </div>
-
-</footer>
-
-<link href="https://fonts.googleapis.com/css2?family=Diplomata&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Eater&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet">
-
-</body>
-
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Diplomata&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Eater&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet" />
+    </body>
 </html>

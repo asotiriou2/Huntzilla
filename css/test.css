@@ -1,24 +1,35 @@
-body{
-    height:100vh;
+/*
+ * test.css
+ * Stylesheet for test.html - the testing page with tabs
+ * (unit testing, user acceptance, heuristic evaluation).
+ */
+
+/* ==========================================================================
+   Page layout
+   ========================================================================== */
+body {
+    height: 100vh;
     background-color: rgb(255 255 255);
     color: black;
 }
 
-#testpage{
+#testpage {
     text-align: center;
 }
-#test-links{
+#test-links {
     text-align: left;
-    display:flex;
+    display: flex;
     flex-direction: column;
-}#first-paragraph{
+}
+#first-paragraph {
     text-align: left;
     font-size: 20px;
- }
+}
 
-
-
-.tablink{
+/* ==========================================================================
+   Tab buttons
+   ========================================================================== */
+.tablink {
     background-color: #777;
     color: white;
     float: left;
@@ -29,13 +40,17 @@ body{
     font-size: 17px;
     width: 25%;
 }
-.tablink:hover{
+.tablink:hover {
     background-color: #777;
 }
+/* Tab content (only the selected tab is shown) */
 .tabcontent {
     color: white;
     display: none;
     padding: 100px 20px;
     height: 100%;
 }
-#unitTesting {background-color: red;}
+/* Individual tab sections */
+#unitTesting {
+    background-color: red;
+}

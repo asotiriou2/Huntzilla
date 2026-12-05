@@ -1,67 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+    test.html - Testing page.
+    Three tab buttons; clicking one runs openpage() which shows the matching tab
+    and hides the others.
+    Styles: css/test.css
+-->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Test Page </title>
-    <link rel="stylesheet" href="./css/test.css">
-    <link rel="icon"  type="image/x-icon" href = "./media/logo2.png" />
-</head>
-<body>
-<h1 id="testpage">This is the Testing Page</h1>
-<p id = "first-paragraph">Choose Below The Type Of Testing You Want To Do: </p>
-<button class="tablink" onclick="openpage('unit-testing',this,'red')"> UnitTesting</button>
-<button class="tablink" onclick="openpage('user-acceptance',this,'grey')"> UserAcceptance</button>
-<button class="tablink" onclick="openpage('heuristics-evaluation',this,'green')"> heuristicsEvaluation</button>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Test Page</title>
+        <link rel="stylesheet" href="./css/test.css" />
+        <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
+    </head>
+    <body>
+        <!-- ===== Title and tab buttons ===== -->
+        <h1 id="testpage">This is the Testing Page</h1>
+        <p id="first-paragraph">Choose Below The Type Of Testing You Want To Do:</p>
+        <button class="tablink" onclick="openpage('unit-testing', this, 'red')">UnitTesting</button>
+        <button class="tablink" onclick="openpage('user-acceptance', this, 'grey')">UserAcceptance</button>
+        <button class="tablink" onclick="openpage('heuristics-evaluation', this, 'green')">heuristicsEvaluation</button>
 
-<div id="unitTesting" class="tabcontent">
-    <a class="link" href = "LeaderboardTest.html">Leaderboard Test</a>
-    <p>Unit Testing is when you test the different component of the web app</p>
+        <!-- ===== Tab contents ===== -->
+        <div id="unitTesting" class="tabcontent">
+            <a class="link" href="LeaderboardTest.html">Leaderboard Test</a>
+            <p>Unit Testing is when you test the different component of the web app</p>
+        </div>
 
-</div>
+        <div id="userAcceptance" class="tabcontent">
+            <a class="link" href="UserAcceptance.html">UserAcceptance</a>
+            <p>This is the testing for the users</p>
+        </div>
 
-<div id="userAcceptance" class="tabcontent">
-    <a class="link" href = "UserAcceptance.html">UserAcceptance</a>
-    <p>This is the testing for the users </p>
+        <div id="HeuristicsEvaluation" class="tabcontent">
+            <a class="link" href="heuristicEvaluation.html">heuristics Evaluation</a>
+            <p>Guidelines of Testing</p>
+        </div>
 
-</div>
-
-<div id="HeuristicsEvaluation" class="tabcontent">
-    <a class="link" href = "heuristicEvaluation.html">heuristics Evaluation</a>
-    <p>Guidelines of Testing </p>
-
-</div>
-
-<script>
-    function openpage(pageName,element,colour) {
-        var i, tabcontent, tablink;
-        tabcontent = document.getElementsByClassName('tabcontent')
-        for (i = 0; i < tabcontent.length; i++) {
-            tabcontent[i].style.display = 'none';
-        }
-        tablink = document.getElementsByClassName('tablink')
-        for (i = 0; i < tablink.length; i++) {
-            tabcontent[i].style.display='none';
-            if(tablink[i] === element) {
-                tabcontent[i].style.display='block';
-                tabcontent[i].style.backgroundColor=colour;
-
+        <!-- Tab switching: hides every tab, then shows the one whose button was clicked -->
+        <script>
+            function openpage(pageName, element, colour) {
+                var i, tabcontent, tablink;
+                tabcontent = document.getElementsByClassName("tabcontent");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+                tablink = document.getElementsByClassName("tablink");
+                for (i = 0; i < tablink.length; i++) {
+                    tabcontent[i].style.display = "none";
+                    if (tablink[i] === element) {
+                        tabcontent[i].style.display = "block";
+                        tabcontent[i].style.backgroundColor = colour;
+                    }
+                }
             }
-
-        }
-
-
-
-
-
-
-
-
-     }
-
-</script>
-
-
-
-</body>
-<script src="./scripts/test.js"></script>
+        </script>
+    </body>
+    <script src="./scripts/test.js"></script>
 </html>

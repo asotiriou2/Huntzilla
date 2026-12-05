@@ -1,42 +1,60 @@
-*{
+/*
+ * index.css
+ * Stylesheet for the home/landing page (index.html).
+ * Covers: header, welcome section, navigation buttons, team member links,
+ * social media widgets/posts, music button and footer.
+ *
+ * Commented-out blocks below are old styles kept for reference - they have no effect.
+ */
+
+/* ==========================================================================
+   Base reset
+   ========================================================================== */
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-
-#main-title{
+/* ==========================================================================
+   Header
+   ========================================================================== */
+#main-title {
     margin: 10px 0;
     text-align: center;
-    color: #00F1F3;
+    color: #00f1f3;
     font-family: "Cinzel", cursive;
     font-size: 60px;
     text-shadow: black 5px 5px 5px;
-
 }
 
-header{
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #005E89;
-    border-bottom: #007BB3 5px solid;
-    border-top: #007BB3 5px solid;
+    background-color: #005e89;
+    border-bottom: #007bb3 5px solid;
+    border-top: #007bb3 5px solid;
     padding: 0 20px;
 }
-.header-centre img{
+/* Logo image in the centre of the header */
+.header-centre img {
     width: 200px;
     height: auto;
 }
-body{
+
+/* ==========================================================================
+   Page layout
+   ========================================================================== */
+body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     margin: 0;
 }
 
-main{
+main {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -74,53 +92,57 @@ main{
 /*    color: white;*/
 /*    font-size: 20px;*/
 /*}*/
-.right-main-button{
+/* Buttons on the right of the main area */
+.right-main-button {
     position: absolute;
     top: 10px;
     right: 10px;
 }
-.left, .right-button{
+.left,
+.right-button {
     width: 100px;
 }
 
-.right-button{
+.right-button {
     display: flex;
     justify-content: flex-end;
     padding-top: 30px;
     padding-right: 20px;
 }
 
-#name-text{
+/* Welcome / name text */
+#name-text {
     text-align: center;
     font-family: "Cinzel";
     font-size: 30px;
-    color: #00F1F3;
+    color: #00f1f3;
     margin: 15px auto 0 auto;
     padding: 10px;
     border-radius: 10px 10px 0 0;
     width: 300px;
 }
 
-.middle-name{
+.middle-name {
     text-align: center;
     font-family: "Cinzel";
     font-size: 30px;
-    color: #00F1F3;
+    color: #00f1f3;
     margin: 15px auto;
     border-radius: 10px 10px 0 0;
     width: 300px;
 }
 
-#enter-space{
+#enter-space {
     text-align: center;
     margin: 0 auto 30px auto;
     border-radius: 0 0 10px 10px;
     padding: 10px;
     width: 300px;
-    background-color: #005E89;
+    background-color: #005e89;
 }
 
-#settings{
+/* Settings button */
+#settings {
     background: none;
     border: none;
     font-size: 35px;
@@ -129,32 +151,37 @@ main{
     transition: transform 0.3s;
 }
 
-#settings:hover{
+#settings:hover {
     transform: rotate(90deg);
 }
 
-
-#socials{
+/* ==========================================================================
+   Social media icons (Instagram, Facebook, Twitter)
+   ========================================================================== */
+#socials {
     color: white;
     text-shadow: black 2px 2px 2px;
 }
 
-#insta{
+#insta {
     color: white;
     text-shadow: black 2px 2px 2px;
 }
 
-#facebook{
+#facebook {
     color: white;
     text-shadow: black 2px 2px 2px;
 }
 
-#twitter{
+#twitter {
     color: white;
     text-shadow: black 2px 2px 2px;
 }
 
-footer{
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -166,7 +193,7 @@ footer{
     height: 100px;
 }
 
-.left-footer{
+.left-footer {
     justify-content: space-between;
     align-items: flex-start;
     display: flex;
@@ -183,13 +210,15 @@ footer{
 /*    text-align: right;*/
 /*}*/
 
-
 /*.middle-footer{*/
 /*    text-align: center ;*/
 
 /*}*/
 
-.project-information{
+/* ==========================================================================
+   Project information & welcome message
+   ========================================================================== */
+.project-information {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -202,7 +231,7 @@ footer{
     padding: 20px;
     font-size: 17px;
 }
-#welcome-message{
+#welcome-message {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -216,7 +245,11 @@ footer{
 /*    color: #bdbdbd !important;*/
 /*    font-size: 25px;*/
 /*}*/
-#navigation{
+
+/* ==========================================================================
+   Main navigation buttons
+   ========================================================================== */
+#navigation {
     width: 100%;
     text-align: center;
     margin-top: 50px;
@@ -226,7 +259,7 @@ footer{
     justify-content: center;
 }
 
-#navigation ul{
+#navigation ul {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -237,14 +270,14 @@ footer{
     width: 100%;
     padding: 20px;
     border-radius: 20px;
-    background-color: #005E89;
-    border: #007BB3 5px solid;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
 }
-#navigation li{
+#navigation li {
     max-width: 300px;
     width: 100%;
 }
-#navigation li a{
+#navigation li a {
     display: inline-block;
     text-decoration: none;
     font-size: 25px;
@@ -254,48 +287,53 @@ footer{
     font-family: Arial, sans-serif;
     border-radius: 5px;
     text-align: center;
-    transition: background-color 0.15s ease-in, color 0.15s ease-in;
-    background-color: #FFD700;
+    transition:
+        background-color 0.15s ease-in,
+        color 0.15s ease-in;
+    background-color: #ffd700;
     border: black 2px solid;
-
 }
-#navigation li a:hover{
+#navigation li a:hover {
     background-color: #26d51b;
     color: white;
 }
 
-#team-members{
+/* ==========================================================================
+   Team members list (links to each member's story page)
+   ========================================================================== */
+#team-members {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
     padding: 30px;
     color: white;
-    background-color: #005E89;
+    background-color: #005e89;
     font-size: 20px;
     gap: 20px;
     border-radius: 0;
     margin-top: 50px;
-    border: #007BB3 5px solid;
+    border: #007bb3 5px solid;
 }
-#team-members a{
+#team-members a {
     text-decoration: underline;
     color: #399dff;
 }
-.team-member{
+.team-member {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
 }
 
-.center-div{
+/* General layout helpers */
+.center-div {
     width: 100%;
     display: flex;
     justify-content: center;
 }
 
-.panel-window{
+.panel-window {
     max-width: 450px !important;
     width: 100% !important;
     background-color: white;
@@ -307,7 +345,10 @@ footer{
     padding: 20px;
 }
 
-#social-media{
+/* ==========================================================================
+   Social media section and embedded widgets
+   ========================================================================== */
+#social-media {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -317,7 +358,7 @@ footer{
     border-radius: 20px;
     transform: scale(0.85);
 }
-#social-media  section{
+#social-media section {
     width: 450px;
     display: flex;
     flex-direction: column;
@@ -331,11 +372,11 @@ footer{
     border: 3px solid #8e63ff;
     transition: transform 0.2s ease-in-out;
 }
-#facebook-widget > iframe{
+#facebook-widget > iframe {
     max-width: 420px;
     width: 100%;
 }
-#social-media div{
+#social-media div {
     padding: 20px;
     display: flex;
     flex-direction: row;
@@ -344,13 +385,13 @@ footer{
     gap: 30px;
 }
 
-#social-media section:hover{
+#social-media section:hover {
     transform: scale(1.04);
 }
-#social-media h2{
+#social-media h2 {
     color: white;
 }
-#social-media-container{
+#social-media-container {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -359,7 +400,8 @@ footer{
     padding-top: 10px;
 }
 
-.right-footer .social-media-icon{
+/* Social icons in the footer */
+.right-footer .social-media-icon {
     width: 25px;
     height: 25px;
 }
@@ -367,29 +409,36 @@ footer{
     padding: 10px 20px;
 }
 
-#jingle{
+/* ==========================================================================
+   Background music and the music on/off button
+   ========================================================================== */
+#jingle {
     background-color: #1e1e1e;
     color: white;
 }
 
-.right-main-button{
+.right-main-button {
     padding: 10px;
     border-radius: 10px;
 }
 
-#music-button{
-    background-color: #FFD700;
+#music-button {
+    background-color: #ffd700;
     font-size: 20px;
     border-radius: 5px;
     padding: 5px;
     border: black 2px solid;
 }
 
-#music-button:hover{
+#music-button:hover {
     background-color: #26d51b;
     color: white;
 }
-.social-widgets{
+
+/* ==========================================================================
+   Embedded social posts
+   ========================================================================== */
+.social-widgets {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -397,14 +446,12 @@ footer{
     margin-top: 15px;
     padding: 20px;
     transform: scale(0.8);
-    background-color: #005E89;
-    border: #007BB3 5px solid;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
     max-height: 580px;
     border-radius: 15px;
-
-
 }
-.post{
+.post {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -413,28 +460,26 @@ footer{
     color: black;
     padding-bottom: 5px;
     padding-top: 20px;
-    border: #007BB3 10px solid;
+    border: #007bb3 10px solid;
     background-color: white;
     border-radius: 15px;
-
-
-
 }
 
-.post iframe{
-     width: 100%;
-     height: 600px;
-     border: none;
- }
+.post iframe {
+    width: 100%;
+    height: 600px;
+    border: none;
+}
 
-.post-text{
+.post-text {
     padding: 10px;
     text-align: center;
     border-radius: 10px;
-    background-color: #007BB3;
+    background-color: #007bb3;
     color: white;
 }
 
-#space{
+/* Small spacer element */
+#space {
     padding: 5px;
 }
