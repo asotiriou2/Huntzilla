@@ -1,25 +1,9 @@
-/*
- * index.css
- * Stylesheet for the home/landing page (index.html).
- * Covers: header, welcome section, navigation buttons, team member links,
- * social media widgets/posts, music button and footer.
- *
- * Commented-out blocks below are old styles kept for reference - they have no effect.
- */
-
-/* ==========================================================================
-   Base reset
-   ========================================================================== */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
 }
-
-/* ==========================================================================
-   Header
-   ========================================================================== */
 #main-title {
     margin: 10px 0;
     text-align: center;
@@ -38,15 +22,10 @@ header {
     border-top: #007bb3 5px solid;
     padding: 0 20px;
 }
-/* Logo image in the centre of the header */
 .header-centre img {
     width: 200px;
     height: auto;
 }
-
-/* ==========================================================================
-   Page layout
-   ========================================================================== */
 body {
     display: flex;
     flex-direction: column;
@@ -92,7 +71,6 @@ main {
 /*    color: white;*/
 /*    font-size: 20px;*/
 /*}*/
-/* Buttons on the right of the main area */
 .right-main-button {
     position: absolute;
     top: 10px;
@@ -110,7 +88,6 @@ main {
     padding-right: 20px;
 }
 
-/* Welcome / name text */
 #name-text {
     text-align: center;
     font-family: "Cinzel";
@@ -141,7 +118,6 @@ main {
     background-color: #005e89;
 }
 
-/* Settings button */
 #settings {
     background: none;
     border: none;
@@ -154,10 +130,6 @@ main {
 #settings:hover {
     transform: rotate(90deg);
 }
-
-/* ==========================================================================
-   Social media icons (Instagram, Facebook, Twitter)
-   ========================================================================== */
 #socials {
     color: white;
     text-shadow: black 2px 2px 2px;
@@ -177,10 +149,6 @@ main {
     color: white;
     text-shadow: black 2px 2px 2px;
 }
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
 footer {
     display: flex;
     flex-direction: row;
@@ -214,10 +182,6 @@ footer {
 /*    text-align: center ;*/
 
 /*}*/
-
-/* ==========================================================================
-   Project information & welcome message
-   ========================================================================== */
 .project-information {
     display: flex;
     flex-direction: column;
@@ -245,10 +209,6 @@ footer {
 /*    color: #bdbdbd !important;*/
 /*    font-size: 25px;*/
 /*}*/
-
-/* ==========================================================================
-   Main navigation buttons
-   ========================================================================== */
 #navigation {
     width: 100%;
     text-align: center;
@@ -297,10 +257,6 @@ footer {
     background-color: #26d51b;
     color: white;
 }
-
-/* ==========================================================================
-   Team members list (links to each member's story page)
-   ========================================================================== */
 #team-members {
     display: flex;
     flex-direction: column;
@@ -326,7 +282,6 @@ footer {
     justify-content: flex-start;
 }
 
-/* General layout helpers */
 .center-div {
     width: 100%;
     display: flex;
@@ -344,10 +299,6 @@ footer {
     gap: 20px;
     padding: 20px;
 }
-
-/* ==========================================================================
-   Social media section and embedded widgets
-   ========================================================================== */
 #social-media {
     display: flex;
     flex-direction: column;
@@ -400,7 +351,6 @@ footer {
     padding-top: 10px;
 }
 
-/* Social icons in the footer */
 .right-footer .social-media-icon {
     width: 25px;
     height: 25px;
@@ -408,10 +358,6 @@ footer {
 .right-footer {
     padding: 10px 20px;
 }
-
-/* ==========================================================================
-   Background music and the music on/off button
-   ========================================================================== */
 #jingle {
     background-color: #1e1e1e;
     color: white;
@@ -434,10 +380,6 @@ footer {
     background-color: #26d51b;
     color: white;
 }
-
-/* ==========================================================================
-   Embedded social posts
-   ========================================================================== */
 .social-widgets {
     display: flex;
     flex-direction: row;
@@ -479,7 +421,6 @@ footer {
     color: white;
 }
 
-/* Small spacer element */
 #space {
     padding: 5px;
 }

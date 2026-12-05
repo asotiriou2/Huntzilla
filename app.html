@@ -1,12 +1,5 @@
 <!doctype html>
-<!--
-    app.html - Treasure hunt start page.
-    Flow: press START -> pick a treasure hunt (part 1) -> enter player name (part 2) -> Start Game.
-    Sections are shown/hidden by scripts/app.js using aria-hidden="true|false".
-    Styles: css/app.css
--->
 <html lang="en">
-    <!-- Page settings, stylesheet, fonts and tab icon -->
     <head>
         <meta charset="UTF-8" />
         <title>Huntzilla - Treasure Hunt App</title>
@@ -16,9 +9,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     </head>
     <body>
-        <!-- ===== Header & navigation ===== -->
         <header>
-            <!-- Desktop navigation bar -->
             <nav id="desktop-nav">
                 <ul>
                     <li class="menu-option" id="logo">
@@ -39,7 +30,6 @@
                     </li>
                 </ul>
             </nav>
-            <!-- Mobile navigation - hamburger button (shown on small screens) -->
             <nav id="hamburger">
                 <button id="burger-button">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +46,6 @@
                 <img src="./media/logo2.png" alt="Huntzilla Logo" />
             </nav>
         </header>
-        <!-- Mobile menu overlay (opens when the hamburger button is pressed) -->
         <div id="menu-overlay" aria-hidden="true">
             <button id="close-button">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -91,9 +80,7 @@
                 </li>
             </ul>
         </div>
-        <!-- ===== Main content ===== -->
         <main>
-            <!-- Start screen - shown before the game begins -->
             <div id="game-not-started" class="game-container" aria-hidden="true">
                 <img id="logozilla" src="media/logo2.png" alt="Huntzilla Logo" />
                 <h2 id="glory">Are You Ready to Hunt For Glory?</h2>
@@ -114,22 +101,18 @@
                 <!--                <source src="media/jingle.mp3" type="audio/mpeg">-->
                 <!--            </audio>-->
             </div>
-            <!-- Game setup - shown after START is pressed -->
             <div id="game-started" class="game-container" aria-hidden="true">
                 <div id="breadcrumb" style="display: none">
                     <button id="go-back" aria-hidden="true">< Go Back</button>
                     <img src="media/logo2.png" alt="Huntzilla Logo" />
                 </div>
-                <!-- Treasure hunt form -->
                 <form id="treasure-hunt-form" aria-hidden="true">
-                    <!-- Part 1: choose a treasure hunt (list filled in by app.js) -->
                     <div id="part-1" class="part-container" aria-hidden="true">
                         <p id="info">Select one of the available treasure hunts to play</p>
                         <ul id="treasure-hunts-list">
                             <!---Buttons added dynamically-->
                         </ul>
                     </div>
-                    <!-- Part 2: enter player name and start -->
                     <div id="part-2" class="part-container" aria-hidden="true">
                         <div class="input-container">
                             <label for="player">Player Name:</label>
@@ -155,7 +138,6 @@
                 <!--            </audio>-->
             </div>
         </main>
-        <!-- ===== Help modal ("How to Play") - opened by the Help button in the nav ===== -->
         <div
             id="help-modal"
             style="
@@ -214,12 +196,10 @@
                 </button>
             </div>
         </div>
-        <!-- ===== Scripts and fonts ===== -->
         <script type="module" src="scripts/app.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet" />
-        <!-- Opens/closes the help modal -->
         <script>
             document.getElementById("help-btn").onclick = function (e) {
                 e.preventDefault();

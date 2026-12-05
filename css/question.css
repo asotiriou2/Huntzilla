@@ -1,23 +1,8 @@
-/*
- * question.css
- * Extra styles for question.html (loaded after app.css).
- * Covers: the question box, the different answer types (multiple choice / text),
- * submit + skip buttons, score and question progress markers, the QR code camera
- * modal and responsive rules at the bottom.
- */
-
-/* ==========================================================================
-   Overrides of app.css for this page
-   ========================================================================== */
 #logo h1 {
     color: #ffd700;
     font-family: "Bahiana", cursive;
     font-size: 40px;
 }
-
-/* ==========================================================================
-   Question panel
-   ========================================================================== */
 #question-panel {
     padding: 10px;
     display: flex;
@@ -67,17 +52,12 @@
         margin-bottom: 100px;
     }
 
-    /* ==========================================================================
-       Answer area
-       ========================================================================== */
-
     #answer-choices {
         margin-top: 10px;
         width: 100%;
     }
 
     #boolean-answer .buttons,
-        /* Multiple choice answers (A/B/C/D buttons) */
     #mcq-answer .buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -116,14 +96,12 @@
     }
 
     #boolean-answer button[aria-selected="true"],
-        /* The answer the player has selected */
     #mcq-answer button[aria-selected="true"] {
         background-color: #9ec4ff;
     }
 
     #integer-answer,
     #numeric-answer,
-        /* Text/number answer input */
     #text-answer {
         display: flex;
         flex-direction: column;
@@ -160,10 +138,6 @@
         min-width: 500px;
         width: 100%;
     }
-
-    /* ==========================================================================
-       Submit and Skip buttons
-       ========================================================================== */
 
     #buttons {
         display: flex;
@@ -221,7 +195,6 @@
         stroke: #450096;
     }
 
-    /* Error message (e.g. wrong answer) */
 
     #error[aria-hidden="true"] {
         display: none;
@@ -233,10 +206,6 @@
         width: 100%;
         text-align: center;
     }
-
-    /* ==========================================================================
-       Score & question progress
-       ========================================================================== */
 
     #score-container[aria-hidden="true"] {
         display: none;
@@ -261,7 +230,6 @@
         background-color: white;
     }
 
-    /* Progress circles - one per question, coloured by result */
 
     .question-number {
         display: flex;
@@ -305,7 +273,6 @@
         stroke-width: 3px;
     }
 
-    /* Points information */
 
     #point-system {
         position: absolute;
@@ -320,10 +287,6 @@
         border-radius: 12px;
         padding: 6px 16px;
     }
-
-    /* ==========================================================================
-       QR code scanner camera modal (opens/closes with .open / .closed)
-       ========================================================================== */
 
     #camera-modal {
         display: flex;
@@ -355,7 +318,6 @@
         opacity 0.3s ease-in-out;
     }
 
-    /* Modal header with title and close button */
 
     #camera-modal header {
         width: 100%;
@@ -379,7 +341,6 @@
         color: white;
     }
 
-    /* Buttons to switch between cameras (front/back) */
 
     #camera-modal #camera-container .camera-view-button {
         display: flex;
@@ -435,7 +396,6 @@
         position: relative;
     }
 
-    /* Live camera preview */
 
     #camera-modal #preview {
         width: 100%;
@@ -469,7 +429,6 @@
         display: block;
     }
 
-    /* Button that opens the QR scanner */
 
     #qr-button {
         display: flex;
@@ -493,7 +452,6 @@
         fill: #3b8acb;
     }
 
-    /* Box showing the data read from a QR code */
 
     #data-received {
         flex-direction: column;
@@ -515,10 +473,6 @@
         color: black;
         font-size: 17px;
     }
-
-    /* ==========================================================================
-       Responsive design
-       ========================================================================== */
     @media screen and (max-width: 1150px) {
         #question-panel {
             margin-top: 100px;
@@ -602,7 +556,6 @@
             margin-bottom: 30px;
         }
     }
-    /* Points information (applies at every screen size) */
 
     #point-system {
         display: flex;

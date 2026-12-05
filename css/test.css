@@ -1,15 +1,6 @@
-/*
- * test.css
- * Stylesheet for test.html - the testing page with tabs
- * (unit testing, user acceptance, heuristic evaluation).
- */
-
-/* ==========================================================================
-   Page layout
-   ========================================================================== */
 body {
     height: 100vh;
-    background-color: rgb(255 255 255);
+    background-color: #005e89;
     color: black;
 }
 
@@ -25,10 +16,6 @@ body {
     text-align: left;
     font-size: 20px;
 }
-
-/* ==========================================================================
-   Tab buttons
-   ========================================================================== */
 .tablink {
     background-color: #777;
     color: white;
@@ -43,14 +30,12 @@ body {
 .tablink:hover {
     background-color: #777;
 }
-/* Tab content (only the selected tab is shown) */
 .tabcontent {
     color: white;
     display: none;
     padding: 100px 20px;
     height: 100%;
 }
-/* Individual tab sections */
 #unitTesting {
     background-color: red;
 }

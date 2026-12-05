@@ -1,10 +1,4 @@
 <!doctype html>
-<!--
-    LeaderboardTest.html - Unit tests for the leaderboard API.
-    Manual test: enter a size and check the number of players returned.
-    Automated test: runs several sizes and shows the results in a table.
-    Logic: scripts/test.js
--->
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -14,7 +8,6 @@
     <body>
         <h1>This is the leaderboard Test</h1>
 
-        <!-- ===== Manual test ===== -->
         <h2>Manual Testing</h2>
 
         <input id="size" placeholder="Enter the size of the leaderboard" />
@@ -27,19 +20,16 @@
 
         <p>Test Result: <span id="testResult">Pending</span></p>
 
-        <!-- Players returned by the manual test -->
         <ol id="leaderboardItems"></ol>
 
         <hr />
 
-        <!-- ===== Automated tests ===== -->
         <h2>Automated testing</h2>
 
         <input type="button" value="Run Auto Tests" onClick="testAuto()" />
 
         <br />
 
-        <!-- Results table (rows added by testAuto()) -->
         <table id="test-results-table" border="1">
             <tr>
                 <th>Input (size)</th>

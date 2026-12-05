@@ -1,10 +1,4 @@
 <!doctype html>
-<!--
-    test.html - Testing page.
-    Three tab buttons; clicking one runs openpage() which shows the matching tab
-    and hides the others.
-    Styles: css/test.css
--->
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -13,14 +7,12 @@
         <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
     </head>
     <body>
-        <!-- ===== Title and tab buttons ===== -->
         <h1 id="testpage">This is the Testing Page</h1>
         <p id="first-paragraph">Choose Below The Type Of Testing You Want To Do:</p>
         <button class="tablink" onclick="openpage('unit-testing', this, 'red')">UnitTesting</button>
         <button class="tablink" onclick="openpage('user-acceptance', this, 'grey')">UserAcceptance</button>
         <button class="tablink" onclick="openpage('heuristics-evaluation', this, 'green')">heuristicsEvaluation</button>
 
-        <!-- ===== Tab contents ===== -->
         <div id="unitTesting" class="tabcontent">
             <a class="link" href="LeaderboardTest.html">Leaderboard Test</a>
             <p>Unit Testing is when you test the different component of the web app</p>
@@ -36,7 +28,6 @@
             <p>Guidelines of Testing</p>
         </div>
 
-        <!-- Tab switching: hides every tab, then shows the one whose button was clicked -->
         <script>
             function openpage(pageName, element, colour) {
                 var i, tabcontent, tablink;

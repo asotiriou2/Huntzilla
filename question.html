@@ -1,13 +1,5 @@
 <!doctype html>
-<!--
-    question.html - Question page (the main game screen).
-    scripts/question.js loads each question and shows the matching answer type
-    (true/false, integer, decimal, multiple choice or text) by toggling aria-hidden.
-    Also includes a QR code scanner (instascan) and the score/progress display.
-    Styles: css/app.css + css/question.css
--->
 <html lang="en">
-    <!-- Page settings, stylesheets, fonts and tab icon -->
     <head>
         <meta charset="UTF-8" />
         <title>App</title>
@@ -19,9 +11,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     </head>
     <body>
-        <!-- ===== Header & navigation ===== -->
         <header>
-            <!-- Desktop navigation bar -->
             <nav id="desktop-nav">
                 <ul>
                     <li class="menu-option" id="logo">
@@ -38,7 +28,6 @@
                     </li>
                 </ul>
             </nav>
-            <!-- Mobile navigation - hamburger button -->
             <nav id="hamburger">
                 <button id="burger-button">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +44,6 @@
                 <img src="./media/logo2.png" alt="Huntzilla Logo" />
             </nav>
         </header>
-        <!-- Mobile menu overlay -->
         <div id="menu-overlay" aria-hidden="true">
             <button id="close-button">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -85,10 +73,8 @@
                 </li>
             </ul>
         </div>
-        <!-- ===== Main content ===== -->
         <main>
             <div id="game-started" class="game-container" aria-hidden="true">
-                <!-- QR code scanner modal (camera picker, live preview and scanned data) -->
                 <div class="closed" id="camera-modal" aria-hidden="true">
                     <header>
                         <p>QR Scanner</p>
@@ -117,7 +103,6 @@
                         <div style="margin: 20px; padding: 20px; text-align: center" id="content"></div>
                     </footer>
                 </div>
-                <!-- Breadcrumb bar (hidden) -->
                 <div id="breadcrumb" style="display: none">
                     <img src="media/logo2.png" alt="Huntzilla Logo" />
 
@@ -131,9 +116,7 @@
                 <div id="point-system">
                     <p>Score: <span id="score">0</span></p>
                 </div>
-                <!-- Question progress circles (filled in by question.js) -->
                 <div id="score-container" aria-hidden="true"></div>
-                <!-- Button that opens the QR scanner -->
                 <button id="qr-button">
                     <svg
                         fill="#000000"
@@ -162,15 +145,12 @@
                         </g>
                     </svg>
                 </button>
-                <!-- ===== Question panel ===== -->
                 <div id="question-panel" aria-hidden="true">
                     <div id="question-box">
                         <h3>Question</h3>
                         <p id="question"></p>
                     </div>
-                    <!-- Answer inputs - only the one matching the question type is shown -->
                     <div id="answer-choices">
-                        <!-- True / False question -->
                         <div id="boolean-answer" aria-hidden="true">
                             <p>Select True or False:</p>
                             <div class="buttons">
@@ -178,7 +158,6 @@
                                 <button id="false" value="false">False</button>
                             </div>
                         </div>
-                        <!-- Whole number question -->
                         <div id="integer-answer" aria-hidden="true">
                             <label for="integer">Type your answer in the box below</label>
                             <input
@@ -192,7 +171,6 @@
                                 placeholder="Enter your answer here..."
                             />
                         </div>
-                        <!-- Decimal number question -->
                         <div id="numeric-answer" aria-hidden="true">
                             <label for="numeric">Type your answer in the box below:</label>
                             <input
@@ -206,7 +184,6 @@
                                 placeholder="Enter your answer here..."
                             />
                         </div>
-                        <!-- Multiple choice question (A-D) -->
                         <div id="mcq-answer" aria-hidden="true">
                             <p>Select one option below:</p>
                             <div class="buttons">
@@ -216,23 +193,19 @@
                                 <button id="d" value="D">D</button>
                             </div>
                         </div>
-                        <!-- Text answer question -->
                         <div id="text-answer" aria-hidden="true">
                             <label for="input">Type your answer in the box below:</label>
                             <input type="text" id="input" name="input" placeholder="Enter your answer here..." />
                         </div>
                     </div>
-                    <!-- Submit / Skip (skip only shown when the question can be skipped) -->
                     <div id="buttons">
                         <button id="submit-answer">Submit</button>
                         <button id="skip" aria-hidden="true">Skip</button>
                     </div>
-                    <!-- Error/feedback message -->
                     <p id="error" aria-hidden="true"></p>
                 </div>
             </div>
         </main>
-        <!-- ===== Scripts: QR scanner library, then the page logic ===== -->
         <script src="./scripts/instascan.min.js"></script>
         <script type="module" src="scripts/question.js"></script>
     </body>

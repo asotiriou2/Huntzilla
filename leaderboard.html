@@ -1,12 +1,5 @@
 <!doctype html>
-<!--
-    leaderboard.html - Leaderboard page.
-    The player picks a treasure hunt, then scripts/leaderboard.js fills in the table
-    and the player's own rank.
-    Styles: css/app.css + css/leaderboard.css
--->
 <html lang="en">
-    <!-- Page settings, stylesheets, fonts and tab icon -->
     <head>
         <meta charset="UTF-8" />
         <title>Treasure Hunt - Leaderboard</title>
@@ -20,9 +13,7 @@
         <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
     </head>
     <body>
-        <!-- ===== Header & navigation ===== -->
         <header>
-            <!-- Desktop navigation bar -->
             <nav id="desktop-nav">
                 <ul>
                     <li class="menu-option" id="logo">
@@ -39,7 +30,6 @@
                     </li>
                 </ul>
             </nav>
-            <!-- Mobile navigation - hamburger button -->
             <nav id="hamburger">
                 <button id="burger-button">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +46,6 @@
                 <img src="./media/logo2.png" alt="Huntzilla Logo" />
             </nav>
         </header>
-        <!-- Mobile menu overlay -->
         <div id="menu-overlay" aria-hidden="true">
             <button id="close-button">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -87,7 +76,6 @@
                 </li>
             </ul>
         </div>
-        <!-- ===== Main content ===== -->
         <main>
             <div id="leaderboard" class="game-container">
                 <div id="breadcrumb">
@@ -100,11 +88,9 @@
                     <!--                </audio>-->
                 </div>
                 <h3 aria-hidden="true">Leaderboard</h3>
-                <!-- Treasure hunt buttons (added by leaderboard.js) -->
                 <div id="treasure-hunts" aria-hidden="true">
                     <p>Select a treasure hunt to view its leaderboard</p>
                 </div>
-                <!-- Leaderboard table and the player's own rank (filled in by leaderboard.js) -->
                 <div id="leaderboard_score">
                     <table id="leaderboard-table" aria-hidden="true"></table>
                     <div id="player-rank" aria-hidden="true">
@@ -114,7 +100,6 @@
             </div>
         </main>
 
-        <!-- Page logic -->
         <script type="module" src="scripts/leaderboard.js"></script>
     </body>
 </html>

@@ -1,13 +1,3 @@
-/*
- * leaderboard.css
- * Extra styles for leaderboard.html (loaded after app.css).
- * Covers: leaderboard panel, the score table, treasure hunt picker,
- * loading spinner and the player's own rank box.
- */
-
-/* ==========================================================================
-   Leaderboard panel
-   ========================================================================== */
 #leaderboard {
     display: flex;
     flex-direction: column;
@@ -29,7 +19,6 @@
     font-size: 30px;
 }
 
-/* Breadcrumb / back bar at the top */
 #leaderboard #breadcrumb {
     width: 100%;
     display: flex;
@@ -45,10 +34,6 @@
     width: 120px;
     height: auto;
 }
-
-/* ==========================================================================
-   Leaderboard table
-   ========================================================================== */
 #leaderboard-table {
     display: flex;
     flex-direction: column;
@@ -81,7 +66,6 @@
     padding: 12px;
     border-radius: 10px;
 }
-/* Alternating row colours (zebra stripes) */
 #leaderboard-table tbody tr:nth-child(odd) {
     background-color: #29252d;
 }
@@ -95,7 +79,6 @@
 #leaderboard-table thead tr td:first-child {
     text-align: left;
 }
-/* Player name column */
 #leaderboard-table tbody td.player {
     display: flex;
     align-items: center;
@@ -113,7 +96,6 @@
     padding: 7px 12px;
     border-radius: 10px;
 }
-/* Colours for the top three players (1st, 2nd, 3rd) */
 #leaderboard-table tbody td.player span.first {
     color: gold;
 }
@@ -123,10 +105,6 @@
 #leaderboard-table tbody td.player span.third {
     color: #bb4d1b;
 }
-
-/* ==========================================================================
-   Treasure hunt picker (choose which leaderboard to view)
-   ========================================================================== */
 #leaderboard #treasure-hunts {
     display: flex;
     flex-direction: column;
@@ -160,10 +138,6 @@
 #leaderboard h3[aria-hidden="true"] {
     display: none;
 }
-
-/* ==========================================================================
-   Loading spinner shown on a button while its leaderboard loads
-   ========================================================================== */
 /* HTML: <div class="loader"></div> */
 #leaderboard #treasure-hunts > button.loading .loader {
     position: absolute;
@@ -182,16 +156,11 @@
 #leaderboard #treasure-hunts > button.loading .loader[aria-hidden="true"] {
     display: none;
 }
-/* Spinner rotation animation */
 @keyframes l13 {
     to {
         transform: translate(-50%, -50%) rotate(1turn);
     }
 }
-
-/* ==========================================================================
-   Score display & the current player's rank
-   ========================================================================== */
 #leaderboard_score {
     position: relative;
     margin-bottom: 50px;
@@ -223,7 +192,6 @@
 #player-rank[aria-hidden="true"] {
     opacity: 0;
 }
-/* Row layout used inside the rank box */
 .bubble {
     display: flex;
     flex-direction: row;
