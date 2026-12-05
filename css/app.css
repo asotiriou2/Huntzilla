@@ -27,7 +27,7 @@
 /* Page body: background image and overall layout */
 body {
     /*Cosmetics*/
-    background-image: url("../media/map_x.png");
+    background-color: #0b3c5d;
     /*Spacing*/
     background-position: center;
     background-size: cover;
@@ -112,6 +112,21 @@ main {
     height: 100vh;
 }
 
+
+#logozilla {
+    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.45));
+}
+
+#glory{
+    text-shadow: black 3px 3px 3px;
+}
+
+#game-not-started {
+    border: #007bb3 5px solid;
+    border-radius: 20px;
+    padding: 40px 60px;
+    background-color: rgba(0, 123, 179, 0.15)
+}
 /* Background music <audio> element */
 #jingle {
 }
