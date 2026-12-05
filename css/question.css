@@ -279,17 +279,17 @@
     align-items: center;
     justify-content: center;
     padding: 1px;
-    color: white;
+    color: #3272ea;
     background-color: transparent;
     cursor: pointer;
     border: none;
     box-shadow: none;
     font-size: 15px;
-    transition: font-weight 0.15s ease-in-out, transform 0.15s ease-in-out;
+    transition: font-weight 0.15s ease-in-out, color 0.15s ease-in-out;
 }
 #camera-modal #camera-container .camera-view-button.selected{
-    font-weight: 600;
-    transform: scale(1.1);
+    color: #21a621;
+    font-weight: 550;
 }
 #camera-modal header #close-modal{
     position: absolute;
@@ -331,7 +331,7 @@
 }
 #camera-modal #camera-container #camera-views{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 15px;

@@ -253,6 +253,4 @@ export const QRScannerInit = () => {
         document.getElementById("content").innerHTML = content;
         scanner.stop();
     });
-
-
 }
