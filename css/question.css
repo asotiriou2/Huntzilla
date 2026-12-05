@@ -319,6 +319,7 @@
     align-items: center;
     justify-content: center;
     height: 300px;
+    position: relative;
 }
 #camera-modal #preview{
     width: 100%;

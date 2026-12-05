@@ -207,10 +207,10 @@ export const QRScannerInit = () => {
         if (cameras.length > 0) {
 
             for (let i=0; i<cameras.length; i++){
-                if (cameras.length === 1){
-                    scanner.start(cameras[0]);
-                    break;
-                }
+                // if (cameras.length === 1){
+                //     scanner.start(cameras[0]);
+                //     break;
+                // }
                 if (counter === 0){
                     const cameraMsg = document.createElement("p");
                     cameraMsg.innerHTML = "Select a camera.";
