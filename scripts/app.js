@@ -1,4 +1,4 @@
-import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler} from "./util.js";
+import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler, QRScannerInit} from "./util.js";
 
 const startGameButton = document.getElementById("start-game");
 const gameNotStarted = document.getElementById("game-not-started");
@@ -11,6 +11,7 @@ const player = document.getElementById("player");
 const part2Container = document.getElementById("part-2");
 const part1Container = document.getElementById("part-1");
 const treasureHuntForm = document.getElementById("treasure-hunt-form");
+
 
 /* APP */
 // 1. We have to check if a session is stored in the cookies

@@ -226,7 +226,115 @@
     align-items: center;
     justify-content: center;
 }
+#camera-modal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 1px 5px 10px rgb(45 45 45 / 0.29);
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background-color: white;
+}
+#camera-modal.closed{
+   opacity: 0;
+    z-index: -1;
+    transform: translate(-50%, -50%) scale(0);
+    /*transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;*/
+}
+#camera-modal.open{
+    opacity: 1;
+    z-index: 100;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
 
+#camera-modal header{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    height: 70px;
+    background-color: #3b94ff;
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+#camera-modal header h3{
+    font-size: 25px;
+    color: white;
+}
+#camera-modal header #close-modal{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: none;
+    background-color: transparent;
+}
+#camera-modal header #close-modal svg{
+    width: 30px;
+    height: 30px;
+}
+#camera-modal header #close-modal svg path{
+    fill: white;
+}
+#camera-modal #camera-container{
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+}
+#camera-modal #preview{
+    width: 100%;
+    height: 100%;
+}
+#qr-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background-color: transparent;
+}
+#qr-button svg{
+    width: 30px;
+    height: 30px;
+}
+#qr-button svg g{
+    fill: #3b8acb;
+}
+#data-received{
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    width: 100%;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 1px solid black;
+    display: none;
+}
+#data-received.data{
+    display: flex;
+}
+#data-received #content{
+    color: white;
+    font-size: 17px;
+}
 @media screen and (max-width: 1150px){
 
     #question-panel{

@@ -1,4 +1,4 @@
-import {getSessionCookie, API_URL, musicHandler, skipQuestion, numberOfQuestions, checkIcon, crossIcon, hamburgerButtonHandler} from "./util.js";
+import {getSessionCookie, API_URL, musicHandler, skipQuestion, numberOfQuestions, checkIcon, crossIcon, hamburgerButtonHandler, QRScannerInit} from "./util.js";
 
 const gameStarted = document.getElementById("game-started");
 const questionPanel = document.getElementById("question-panel");
@@ -26,7 +26,9 @@ const falseButton = document.getElementById("false");
 const textInput = document.getElementById("input");
 const booleanButtons = document.querySelector("#boolean-answer .buttons");
 const mcqButtons = document.querySelector("#mcq-answer .buttons");
-
+const closeModalButton = document.getElementById("close-modal");
+const cameraModal = document.getElementById("camera-modal");
+const qrButton = document.getElementById("qr-button");
 
 if(localStorage.getItem("currentscore") !== null) {
     currentscore = parseInt(localStorage.getItem("currentscore"));
@@ -71,6 +73,8 @@ if (!sessionCookie){
     location.href = "app.html";
 }else{
     hamburgerButtonHandler();
+    QRScannerInit();
+
     for (let i=0; i<numberOfQuestions; i++){
         const div = document.createElement("div");
         div.classList.add("question-number");
@@ -276,5 +280,19 @@ if (!sessionCookie){
 
 }
 
-
 // musicHandler();
+closeModalButton.addEventListener("click", () => {
+    cameraModal.classList.add("closed");
+    cameraModal.classList.remove("open");
+});
+qrButton.addEventListener("click", () => {
+    // IF camera modal is open close modal
+    if (cameraModal.classList.contains("closed")){
+        // cameraModal.ariaHidden = "false";
+        cameraModal.classList.add("open");
+        cameraModal.classList.remove("closed");
+    }else{
+        cameraModal.classList.remove("open");
+        cameraModal.classList.add("closed");
+    }
+});
