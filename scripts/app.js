@@ -1,4 +1,4 @@
-import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler, QRScannerInit} from "./util.js";
+import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler, geolocationHandler} from "./util.js";
 
 const startGameButton = document.getElementById("start-game");
 const gameNotStarted = document.getElementById("game-not-started");
@@ -208,3 +208,4 @@ if (session && session.key === "treasure-hunt-session"){
 
 
 // musicHandler();
+geolocationHandler();

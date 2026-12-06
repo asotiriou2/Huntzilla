@@ -239,10 +239,11 @@ export const QRScannerInit = () => {
             });
         } else {
             console.error('No cameras found.');
-            alert("No cameras found.");
+            cameraInfo.innerText = "No cameras found.";
         }
     }).catch(function(e) {
         console.error(e);
+        cameraInfo.innerText = "An error occurred.";
     });
 
     scanner.addListener('scan', function(content) {
@@ -259,4 +260,15 @@ export const QRScannerInit = () => {
         })
         cameraInfo.classList.add("show");
     });
+}
+
+export const geolocationHandler = () => {
+   if (navigator.geolocation){
+       navigator.geolocation.getCurrentPosition((position) => {
+           console.log(position.coords.latitude, position.coords.longitude);
+           alert(`${position.coords.latitude}, ${position.coords.longitude}`);
+       })
+   }else{
+       alert("Geolocation is not supported in this browser.");
+   }
 }
