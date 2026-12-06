@@ -81,6 +81,24 @@ main {
     border: #007bb3 5px solid;
 }
 
+#refref{
+    /*Cosmetics*/
+    background-color: #ffd700;
+    color: black;
+    text-decoration: none;
+    border: black 2px solid;
+    /*Spacing*/
+    border-radius: 5px;
+    padding: 5px;
+}
+#refref:hover {
+    background-color: #26d51b;
+    color: white;
+}
+
+
+
+
 #story {
     /*Cosmetics*/
     color: #ffd700;
@@ -168,8 +186,12 @@ footer {
     /*Cosmetics*/
     font-size: 25px;
     /*Spacing*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     margin-top: 50px;
-    border-radius: 5px;
+    margin-bottom: 30px;
     padding: 10px;
 }
 

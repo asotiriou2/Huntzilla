@@ -1,0 +1,173 @@
+/* Colours */
+:root {
+    --dark-blue: #005e89;
+    --light-blue: #007bb3;
+    --teal: #00f1f3;
+    --gold: #ffd700;
+    --green: #26d51b;
+    --white: white;
+    --black: black;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-image: url("../media/try100.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    color: var(--white);
+    background-color: var(--dark-blue);
+    border-top: var(--light-blue) 5px solid;
+    border-bottom: var(--light-blue) 5px solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.header-left {
+}
+
+.header-centre {
+    text-align: center;
+}
+
+.header-right {
+}
+
+.page-title {
+    color: var(--gold);
+    font-family: "Bahiana", cursive;
+    font-size: 60px;
+}
+
+/* Main */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-left {
+}
+
+.main-centre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-right {
+}
+
+.section-title {
+    color: var(--gold);
+    font-family: "Bahiana", cursive;
+    font-size: 40px;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.info-box {
+    color: var(--white);
+    background-color: var(--dark-blue);
+    border: var(--light-blue) 5px solid;
+    border-radius: 20px;
+    text-align: center;
+    padding: 50px;
+    margin: 50px;
+}
+
+/* Button menu */
+.button-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button-menu ul {
+    list-style: none;
+    background-color: var(--dark-blue);
+    border: var(--light-blue) 5px solid;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+}
+
+.button-menu li {
+    display: flex;
+    max-width: 300px;
+    width: 100%;
+}
+
+/* Buttons */
+.gold-button,
+.button-menu li a {
+    color: var(--black);
+    background-color: var(--gold);
+    border: var(--black) 2px solid;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 25px;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in, color 0.15s ease-in;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+}
+
+.button-menu li a {
+    width: 100%;
+}
+
+.gold-button:hover,
+.button-menu li a:hover {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+a:visited {
+    color: inherit;
+}
+
+/* Footer */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.footer-left {
+}
+
+.footer-centre {
+}
+
+.footer-right {
+}
+
+/* Page-specific */

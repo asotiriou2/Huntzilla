@@ -1,0 +1,104 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    /*Cosmetics*/
+    background-image: url("../media/try100.png");
+    /*Spacing*/
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-height: 110vh;
+}
+
+.main-centre{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+}
+
+#page-exp{
+    padding-top: 20px;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #005e89;
+    border-bottom: #007bb3 5px solid;
+    border-top: #007bb3 5px solid;
+    padding: 25px;
+}
+
+#ref12{
+    /*Cosmetics*/
+    color: #ffd700;
+    font-family: "Bahiana", cursive;
+    font-size: 50px;
+    /*Spacing*/
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+#go-back {
+    /*Cosmetics*/
+    font-size: 25px;
+    /*Spacing*/
+    margin-top: 50px;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+#go-go {
+    /*Cosmetics*/
+    background-color: #ffd700;
+    color: black;
+    text-decoration: none;
+    border: black 2px solid;
+    /*Spacing*/
+    border-radius: 5px;
+    padding: 5px;
+}
+
+#go-back a:hover {
+    /*Cosmetics*/
+    background-color: #26d51b;
+    color: white;
+}
+
+footer {
+    /*Spacing*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+#link-list {
+    /*Spacing*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    margin: 50px;
+    /*Cosmetics*/
+    color: white;
+    border-radius: 20px;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
+    width: 900px;
+    height: 300px;
+}
