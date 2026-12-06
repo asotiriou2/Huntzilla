@@ -7,7 +7,7 @@
 
 body {
     /*Cosmetics*/
-    background-image: url("../media/try100.png");
+    background-color: #0b3c5d;
     /*Spacing*/
     background-size: cover;
     background-repeat: no-repeat;
@@ -20,16 +20,7 @@ body {
 /*--------------------------------------------------------------------------------------------------------------------*/
 header {
     /*Cosmetics*/
-    color: white;
-    background-color: #005e89;
-    border-bottom: #007bb3 5px solid;
-    border-top: #007bb3 5px solid;
-    /*Spacing*/
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 20px;
-    padding-bottom: 20px;
+
 }
 
 .header-left {
@@ -90,6 +81,7 @@ main {
     /*Spacing*/
     border-radius: 5px;
     padding: 5px;
+
 }
 #refref:hover {
     background-color: #26d51b;
@@ -109,7 +101,10 @@ main {
     display: flex;
     justify-content: center;
     padding-bottom: 50px;
-    padding-right: 65px;
+}
+
+.navbar-right {
+    margin-left: auto;
 }
 
 #nav-box {
@@ -216,3 +211,13 @@ footer {
 }
 
 /*--------------------------------------------------------------------------------------------------------------------*/
+.navbar {
+    position: relative;
+}
+
+.navbar-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+}
