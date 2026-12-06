@@ -18,7 +18,7 @@
 }
 
 body {
-    background-image: url("../media/try100.png");
+    background-color: #0b3c5d;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -36,7 +36,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
+    padding: 35px 0;
 }
 
 .header-left {
@@ -169,5 +169,7 @@ footer {
 
 .footer-right {
 }
+
+
 
 /* Page-specific */
