@@ -1,24 +1,44 @@
-let endTime = localStorage.getItem("treasure-hunt-end-time");
+import {getSessionCookie} from "./util.js";
+export const timeHandler = () => {
 
-if (!endTime) {
-    endTime = Date.now() + 30 * 60 * 1000;
-    localStorage.setItem("treasure-hunt-end-time", endTime);
+    let endTime = localStorage.getItem("treasure-hunt-end-time");
+    let sessionCookie = getSessionCookie();
+    let treasureHuntTime = localStorage.getItem("treasure-hunt-time");
+    console.log(endTime, sessionCookie, sessionCookie.value, treasureHuntTime);
+
+    if (sessionCookie && sessionCookie.value && treasureHuntTime){
+
+        if (!endTime) {
+            endTime = Date.now() + parseInt(treasureHuntTime);
+            localStorage.setItem("treasure-hunt-end-time", endTime);
+        }
+
+        setInterval(function () {
+            let secondsLeft = Math.floor((endTime - Date.now()) / 1000);
+
+            if (secondsLeft <= 0) {
+                document.getElementById("time-left").textContent = "Time's up!";
+                document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                localStorage.removeItem("currentscore");
+                localStorage.removeItem("treasure-hunt-time");
+                localStorage.removeItem("treasure-hunt-end-time");
+                location.href = "leaderboard.html";
+                return;
+            }
+
+            let minutes = Math.floor(secondsLeft / 60);
+            let seconds = secondsLeft % 60;
+
+            if (seconds < 10) {
+                seconds = "0" + seconds;
+            }
+
+            document.getElementById("time-left").textContent = "Time: " + minutes + ":" + seconds;
+            document.getElementById("timer").style.backgroundColor = "rgba(0, 0, 0, 0.3)";
+            document.getElementById("timer").style.border = "3px solid #007bb3";
+            document.getElementById("timer").style.borderRadius = "12px";
+        }, 1000);
+    }else{
+        console.log("No session and no treasure hunt time");
+    }
 }
-
-setInterval(function () {
-    let secondsLeft = Math.floor((endTime - Date.now()) / 1000);
-
-    if (secondsLeft <= 0) {
-        document.getElementById("time-left").textContent = "Time's up!";
-        return;
-    }
-
-    let minutes = Math.floor(secondsLeft / 60);
-    let seconds = secondsLeft % 60;
-
-    if (seconds < 10) {
-        seconds = "0" + seconds;
-    }
-
-    document.getElementById("time-left").textContent = minutes + ":" + seconds;
-}, 1000);

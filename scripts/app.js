@@ -1,4 +1,4 @@
-import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler, geolocationHandler} from "./util.js";
+import {getSessionCookie, musicHandler, fetchAvailableTreasureHunts, API_URL, APP_NAME, hamburgerButtonHandler, getLocation} from "./util.js";
 
 const startGameButton = document.getElementById("start-game");
 const gameNotStarted = document.getElementById("game-not-started");
@@ -17,6 +17,12 @@ const treasureHuntForm = document.getElementById("treasure-hunt-form");
 // 1. We have to check if a session is stored in the cookies
 //    a) If exists then redirect without any additional checks to the question.html page
 //    b) If it doesn't exist, we stay in app.html, and we show the default page(choose a treasure hunt + add player name)
+
+// Initialize local storage
+document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+localStorage.removeItem("currentscore");
+localStorage.removeItem("treasure-hunt-time");
+localStorage.removeItem("treasure-hunt-end-time");
 
 let appState = "GameNotStarted";
 
@@ -147,6 +153,8 @@ if (session && session.key === "treasure-hunt-session"){
 
     const startTreasureHuntGame = async () => {
         if (formData.isEmpty()) return;
+        // Save the time for the treasure hunt in the local storage
+        localStorage.setItem("treasure-hunt-time", formData.treasureHunt.maxDuration);
 
         const response = await fetch(`${API_URL}/start?player=${formData.playerName}&app=${formData.appName}&treasure-hunt-id=${formData.treasureHunt.uuid}`)
 
@@ -208,4 +216,4 @@ if (session && session.key === "treasure-hunt-session"){
 
 
 // musicHandler();
-geolocationHandler();
+// geolocationHandler();
