@@ -125,7 +125,6 @@ if (!sessionCookie){
                 // questions[`question_${questionData.currentQuestionIndex}`] = "not_answered";
                 // localStorage.setItem("questions", JSON.stringify(questions));
 
-
                 // Store the current question index in local storage
                 localStorage.setItem("currentQuestion", String(questionData.currentQuestionIndex));
 

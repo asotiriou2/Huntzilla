@@ -469,6 +469,20 @@
         display: flex;
     }
 
+    #timer{
+        position: absolute;
+        top: 30px;
+        right: 170px;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 0, 0, 0.3);
+        border: 3px solid #007bb3;
+        border-radius: 12px;
+        padding: 6px 16px;
+    }
+
     #data-received #content {
         color: black;
         font-size: 17px;
