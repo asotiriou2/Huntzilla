@@ -1,4 +1,5 @@
-import {getSessionCookie, API_URL, musicHandler, skipQuestion, numberOfQuestions, checkIcon, crossIcon, hamburgerButtonHandler, QRScannerInit} from "./util.js";
+import {getSessionCookie, API_URL, musicHandler, skipQuestion, numberOfQuestions, checkIcon, crossIcon, hamburgerButtonHandler, QRScannerInit, getLocation, minutesToMilliseconds} from "./util.js";
+import {timeHandler} from "./timer.js";
 
 const gameStarted = document.getElementById("game-started");
 const questionPanel = document.getElementById("question-panel");
@@ -72,6 +73,8 @@ console.log(questions);
 if (!sessionCookie){
     location.href = "app.html";
 }else{
+    timeHandler();
+    setInterval(async () => {await getLocation(sessionCookie.value)}, minutesToMilliseconds(1));
     hamburgerButtonHandler();
     QRScannerInit();
 
@@ -115,15 +118,6 @@ if (!sessionCookie){
                 questionData = data;
                 skipButton.ariaHidden = "false";
                 questionHeading.innerText = `Question ${data.currentQuestionIndex + 1} of ${numberOfQuestions}`;
-                // let questions = localStorage.getItem("questions");
-                // if(questions === null){
-                //     questions = {};
-                // }else{
-                //     questions = JSON.parse(questions);
-                // }
-
-                // questions[`question_${questionData.currentQuestionIndex}`] = "not_answered";
-                // localStorage.setItem("questions", JSON.stringify(questions));
 
                 // Store the current question index in local storage
                 localStorage.setItem("currentQuestion", String(questionData.currentQuestionIndex));
@@ -186,10 +180,22 @@ if (!sessionCookie){
             alert("Please give an answer");
             return;
         }
-        // request /answer
+        // we need to  check if the question requires location. If yes update the location once and use /location api
         const ANSWER_URL = `${API_URL}/answer?session=${sessionCookie.value}&answer=${answer}`;
+        if (questionData.requiresLocation){
+            let myLocation = await getLocation();
+            console.log(myLocation);
+            const locationResponse = await fetch(`https://codecyprus.org/th/api/location?session=${sessionCookie.value}&latitude=${myLocation.latitude}&longitude=${myLocation.longitude}`);
+            const locationData = await locationResponse.json();
+            if (locationData.status === "OK"){
+                console.log(locationData.message);
+            }else{
+                alert(locationData.errorMessages);
+            }
+        }
         const response = await fetch(ANSWER_URL);
         const data = await response.json();
+        // alert(JSON.stringify(data));
         currentscore = currentscore + data.scoreAdjustment;
         localStorage.setItem("currentscore", currentscore);
         if (data.status === "OK"){
@@ -199,8 +205,10 @@ if (!sessionCookie){
                 // Redirect to leaderboard
                 // Remove session from cookie
                 document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-                location.href = "leaderboard.html";
                 localStorage.removeItem("currentscore");
+                localStorage.removeItem("treasure-hunt-time");
+                localStorage.removeItem("treasure-hunt-end-time");
+                location.href = "leaderboard.html";
                 return;
             }
             //Update local storage for the current question status
@@ -215,11 +223,13 @@ if (!sessionCookie){
         }else if (data.status === "ERROR"){
             // remove the session cookie
             document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            localStorage.removeItem("currentscore");
+            localStorage.removeItem("treasure-hunt-time");
+            localStorage.removeItem("treasure-hunt-end-time");
             console.log(document.cookie);
             alert(data.errorMessages);
             location.reload();
         }
-
     });
     skipButton.addEventListener("click", async () => {
         if (!questionData.canBeSkipped){
@@ -284,6 +294,7 @@ closeModalButton.addEventListener("click", () => {
     cameraModal.classList.add("closed");
     cameraModal.classList.remove("open");
 });
+
 qrButton.addEventListener("click", () => {
     // IF camera modal is open close modal
     if (cameraModal.classList.contains("closed")){

@@ -262,13 +262,48 @@ export const QRScannerInit = () => {
     });
 }
 
-export const geolocationHandler = () => {
-   if (navigator.geolocation){
-       navigator.geolocation.getCurrentPosition((position) => {
-           console.log(position.coords.latitude, position.coords.longitude);
-           alert(`${position.coords.latitude}, ${position.coords.longitude}`);
-       })
-   }else{
-       alert("Geolocation is not supported in this browser.");
-   }
+// This function should be called after the user created a treasure hunt session
+export const getLocation = () => {
+    return new Promise((resolve, reject) => {
+        let myLocation = {}
+        const success = (position) => {
+            console.log(position.coords.latitude + ", " + position.coords.longitude);
+            myLocation.latitude = position.coords.latitude;
+            myLocation.longitude = position.coords.longitude;
+
+            resolve(myLocation);
+        }
+        const error = (err) => {
+            switch(err.code){
+                case error.PERMISSION_DENIED:
+                    alert("Location permission was denied. Please enable location access.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailable.");
+                    break;
+                case error.TIMEOUT:
+                    alert("Location timed out. Please try again.");
+                    break;
+                default:
+                    alert("An unknown error has occurred.");
+            }
+            reject(err);
+        }
+        if (navigator.geolocation){
+            navigator.geolocation.getCurrentPosition(success, error);
+        }else{
+            alert("Geolocation is not supported in this browser.");
+            reject(new Error("Geolocation is not supported in this browser."));
+        }
+    })
+
+}
+
+/**
+ * Takes minutes as a number and returns its equivalent to milliseconds
+ * @param minutes
+ * @returns {number}
+ */
+export const minutesToMilliseconds = (minutes) => {
+    return minutes * 60 * 1000;
 }
