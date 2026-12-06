@@ -44,7 +44,7 @@ header nav ul {
 #logo h1 {
     color: #ffd700;
     font-family: "Bahiana", cursive;
-    font-size: 40px;
+    font-size: 60px;
 }
 
 #logozilla {
@@ -700,4 +700,14 @@ main {
         width: 24px;
         left: 95%;
     }
+}
+header nav ul {
+    position: relative;
+}
+
+#logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: none;
 }

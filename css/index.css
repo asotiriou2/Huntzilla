@@ -39,7 +39,7 @@ main {
     justify-content: flex-start;
     align-items: center;
     position: relative;
-    background-image: url("../media/try100.png");
+   background-color: #0b3c5d;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

@@ -7,7 +7,7 @@
 
 body {
     /*Cosmetics*/
-    background-image: url("../media/try100.png");
+    background-color: #0b3c5d;
     /*Spacing*/
     background-size: cover;
     background-repeat: no-repeat;
@@ -17,7 +17,67 @@ body {
     min-height: 110vh;
 }
 
-.main-centre{
+/*--------------------------------------------------------------------------------------------------------------------*/
+header {
+    /*Cosmetics*/
+    background-color: #005e89;
+    border-bottom: #007bb3 5px solid;
+    border-top: #007bb3 5px solid;
+    /*Spacing*/
+    padding: 20px;
+}
+
+/* Nav bar */
+.navbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar-title {
+    /*Cosmetics*/
+    color: #ffd700;
+    font-family: "Bahiana", cursive;
+    font-size: 50px;
+    text-decoration: none;
+    /*Spacing*/
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+
+.navbar-title:visited {
+    color: #ffd700;
+}
+
+/* Buttons */
+.navbar-button {
+    min-width: 150px;
+    padding: 8px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    background-color: #ffd700;
+    border: black 2px solid;
+    border-radius: 5px;
+    transition: background-color 0.15s ease-in, color 0.15s ease-in;
+}
+
+.navbar-button:visited {
+    color: black;
+}
+
+.navbar-button:hover {
+    background-color: #26d51b;
+    color: white;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+.main-centre {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -25,22 +85,12 @@ body {
     padding-top: 30px;
 }
 
-#page-exp{
+#page-exp {
     padding-top: 20px;
     color: white;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #005e89;
-    border-bottom: #007bb3 5px solid;
-    border-top: #007bb3 5px solid;
-    padding: 25px;
-}
-
-#ref12{
+#ref12 {
     /*Cosmetics*/
     color: #ffd700;
     font-family: "Bahiana", cursive;
@@ -49,6 +99,32 @@ header {
     align-items: center;
     display: flex;
     justify-content: center;
+}
+
+#link-list {
+    /*Spacing*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    margin: 50px;
+    /*Cosmetics*/
+    color: white;
+    border-radius: 20px;
+    background-color: #005e89;
+    border: #007bb3 5px solid;
+    width: 900px;
+    height: 300px;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+footer {
+    /*Spacing*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 #go-back {
@@ -75,30 +151,4 @@ header {
     /*Cosmetics*/
     background-color: #26d51b;
     color: white;
-}
-
-footer {
-    /*Spacing*/
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-
-#link-list {
-    /*Spacing*/
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px;
-    margin: 50px;
-    /*Cosmetics*/
-    color: white;
-    border-radius: 20px;
-    background-color: #005e89;
-    border: #007bb3 5px solid;
-    width: 900px;
-    height: 300px;
 }
