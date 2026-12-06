@@ -1,7 +1,47 @@
 body {
-    height: 100vh;
-    background-color: #005e89;
-    color: black;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('../media/try100.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+
+
+main{
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+align-items: center;
+position: relative;
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+}
+
+#g0back{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 5px;
+    text-decoration: none;
+    background-color: #ffd700;
+    border: black 2px solid;
+    border-radius: 5px;
+}
+
+a,
+a:visited {
+    color: #000000;
+    text-decoration: none;
+}
+
+#g0back:hover{
+    background-color: #26d51b;
+    color: white;
+}
 }
 
 #testpage {
@@ -17,15 +57,15 @@ body {
     font-size: 20px;
 }
 .tablink {
-    background-color: #777;
-    color: white;
+    background-color: white;
+    color: black;
     float: left;
-    border: none;
     outline: none;
     cursor: pointer;
     padding: 14px 16px;
     font-size: 17px;
     width: 25%;
+    border: black 3px solid;
 }
 .tablink:hover {
     background-color: #777;
