@@ -18,6 +18,12 @@ const treasureHuntForm = document.getElementById("treasure-hunt-form");
 //    a) If exists then redirect without any additional checks to the question.html page
 //    b) If it doesn't exist, we stay in app.html, and we show the default page(choose a treasure hunt + add player name)
 
+// Initialize local storage
+document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+localStorage.removeItem("currentscore");
+localStorage.removeItem("treasure-hunt-time");
+localStorage.removeItem("treasure-hunt-end-time");
+
 let appState = "GameNotStarted";
 
 const session = getSessionCookie();
