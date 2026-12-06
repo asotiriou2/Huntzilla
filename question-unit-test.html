@@ -10,19 +10,21 @@
 
 <h2>Manual Testing</h2>
 
-<input id="size" placeholder="Enter the size of the leaderboard" />
+<input id="type" placeholder="Enter the type of question:" />
 <input type="button" value="Test" onClick="testManual()" />
 
 <p>
-    You requested a leaderboard of size <span id="sizeRequested">X</span> and got actual leaderboard of size
-    <span id="sizeReceived">Y</span>
+    You requested a <span id="question-type">X</span> type question, and got back a
+    <span id="question-received">Y</span> type question
 </p>
 
 <p>Test Result: <span id="testResult">Pending</span></p>
 
-<ol id="leaderboardItems"></ol>
-
-<hr />
+<div id="question-type-ui">
+    <p id="test-question"></p>
+    <div id="question-input">
+    </div>
+</div>
 
 <h2>Automated testing</h2>
 
@@ -38,7 +40,7 @@
         <th>Passed</th>
     </tr>
 </table>
-<script src="scripts/test.js"></script>
+<script src="scripts/question-test.js"></script>
 </body>
 </html>
 

@@ -30,7 +30,9 @@ const buildTable = (leaderboard) => {
     }
     thead.appendChild(trow);
     table.appendChild(thead);
-    for (let i=0; i<(leaderboard.length >= 100) ? 100 : leaderboard.length; i++) {
+    console.log(leaderboard.length);
+    const leaderboardLength = (leaderboard.length >= 100) ? 100 : leaderboard.length;
+    for (let i=0; i<leaderboardLength; i++) {
         const brow = document.createElement("tr");
         for (let j=0; j<Object.values(leaderboard[i]).length; j++){
             const td = document.createElement("td");
