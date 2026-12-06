@@ -194,13 +194,13 @@ main {
     background-color: #005e89;
     position: relative;
 }
-#game-started #breadcrumb #go-back[aria-hidden="true"] {
+#game-started #go-back[aria-hidden="true"] {
     display: none;
 }
-#game-started #breadcrumb #go-back[aria-hidden="false"] {
+#game-started #go-back[aria-hidden="false"] {
     display: block;
 }
-#game-started #breadcrumb #go-back {
+#game-started #go-back {
     background-color: var(--button-bg);
     color: black;
     transition: var(--button-transition);
@@ -208,12 +208,12 @@ main {
     border: none;
     font-size: 18px;
     position: absolute;
-    top: 120px;
+    top: 20px;
     left: 20px;
     padding: 10px;
     border-radius: 5px;
 }
-#game-started #breadcrumb #go-back:hover {
+#game-started #go-back:hover {
     background-color: var(--button-hover-bg);
     color: white;
 }

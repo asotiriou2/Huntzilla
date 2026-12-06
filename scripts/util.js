@@ -263,6 +263,10 @@ export const QRScannerInit = () => {
 }
 
 // This function should be called after the user created a treasure hunt session
+// Important: We use the Geolocation API to get the device's location. This is an asynchronous operation
+// We return a Promise because of this reason. This function happens to be called before an API call which is also asynchronous
+// , and we want in certain occasions to wait for the geolocation api to retrieve the position before we make an api call
+
 export const getLocation = () => {
     return new Promise((resolve, reject) => {
         let myLocation = {}
