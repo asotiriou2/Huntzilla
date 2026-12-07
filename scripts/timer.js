@@ -33,6 +33,9 @@ export const timeHandler = () => {
                 seconds = "0" + seconds;
             }
 
+            localStorage.setItem("treasure-hunt-minutes-left", minutes.toString());
+            localStorage.setItem("treasure-hunt-seconds-left", seconds.toString());
+
             document.getElementById("time-left").textContent = "Time: " + minutes + ":" + seconds;
             document.getElementById("timer").style.backgroundColor = "rgba(0, 0, 0, 0.3)";
             document.getElementById("timer").style.border = "3px solid #007bb3";

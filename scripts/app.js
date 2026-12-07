@@ -18,12 +18,6 @@ const treasureHuntForm = document.getElementById("treasure-hunt-form");
 //    a) If exists then redirect without any additional checks to the question.html page
 //    b) If it doesn't exist, we stay in app.html, and we show the default page(choose a treasure hunt + add player name)
 
-// Initialize local storage state
-document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-localStorage.removeItem("currentscore");
-localStorage.removeItem("treasure-hunt-time");
-localStorage.removeItem("treasure-hunt-end-time");
-
 let appState = "GameNotStarted";
 
 // Retrieve the session from cookies using this util function
@@ -34,6 +28,12 @@ if (session && session.key === "treasure-hunt-session"){
     console.log("session key exists directing you to the question page");
    location.href = "question.html";
 }else {
+    // Initialize local storage state
+    document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    localStorage.removeItem("currentscore");
+    localStorage.removeItem("treasure-hunt-time");
+    localStorage.removeItem("treasure-hunt-end-time");
+
     // Hamburger Menu Handling for responsive ui
     hamburgerButtonHandler();
     console.log(session);
@@ -196,7 +196,13 @@ if (session && session.key === "treasure-hunt-session"){
         // Save the time for the treasure hunt in the local storage
         // Once the treasure hunt starts we save the time/duration of that treasure hunt for a countdown
         localStorage.setItem("treasure-hunt-time", formData.treasureHunt.maxDuration);
+        let player = {
+            name: formData.playerName,
+            score: "",
+            completionTime: ""
+        };
 
+        localStorage.setItem("treasureHuntPlayer", JSON.stringify(player));
         // Make the /start request to the api
         const response = await fetch(`${API_URL}/start?player=${formData.playerName}&app=${formData.appName}&treasure-hunt-id=${formData.treasureHunt.uuid}`)
 

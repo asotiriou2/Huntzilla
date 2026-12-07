@@ -25,6 +25,7 @@ function testManual() {
                     leaderboardItemsElement.innerHTML += `<li>${data.leaderboard[i].player} - ${data.leaderboard[i].score}</li>`;
                 }
 
+
                 let success = size == data.numOfPlayers;
 
                 testResultElement.innerHTML = success ? "✅" : "❌";
