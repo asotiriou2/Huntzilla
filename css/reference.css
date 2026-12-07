@@ -119,6 +119,21 @@ header {
     height: 300px;
 }
 
+#link-list li {
+    /*Spacing*/
+    margin: 4px 0;
+}
+
+#link-list a,
+#link-list a:visited {
+    /*Cosmetics*/
+    color: #ffd700;
+}
+
+#link-list a:hover {
+    color: #26d51b;
+}
+
 /*--------------------------------------------------------------------------------------------------------------------*/
 footer {
     /*Spacing*/
