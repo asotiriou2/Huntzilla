@@ -152,3 +152,27 @@ footer {
     background-color: #26d51b;
     color: white;
 }
+
+/* Phones: title above the button, and the list box was 900px wide so let it fit the screen */
+@media screen and (max-width: 800px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-title {
+        position: static;
+        transform: none;
+        width: 100%;
+        text-align: center;
+        font-size: 40px;
+    }
+
+    #link-list {
+        width: auto;
+        height: auto;
+        padding: 20px;
+        margin: 20px;
+    }
+}

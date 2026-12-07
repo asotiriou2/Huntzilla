@@ -199,3 +199,29 @@
     justify-content: space-around;
     width: 100%;
 }
+
+/* On phones the leaderboard was 1500px wide, so let it fit the screen instead */
+@media screen and (max-width: 800px) {
+    #leaderboard {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        font-size: 20px;
+    }
+
+    #leaderboard #treasure-hunts {
+        width: 90%;
+        margin-top: 60px;
+    }
+
+    #leaderboard #treasure-hunts > button {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #leaderboard-table {
+        width: 100%;
+        font-size: 15px;
+    }
+}

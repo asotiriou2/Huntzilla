@@ -221,3 +221,39 @@ footer {
     transform: translateX(-50%);
     font-size: 60px;
 }
+
+/* Phones: title above the buttons and smaller gaps so nothing gets cut off */
+@media screen and (max-width: 800px) {
+    header .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    header .navbar-title {
+        position: static;
+        transform: none;
+        width: 100%;
+        text-align: center;
+        font-size: 40px;
+    }
+
+    header .navbar-right {
+        margin-left: 0;
+    }
+
+    #journey {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    #story {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    #nav-box ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
