@@ -88,8 +88,26 @@ main {
     color: white;
 }
 
+/* Same look as the journey box and the stories heading */
+.notes-heading {
+    color: #ffd700;
+    font-family: "Bahiana", cursive;
+    font-size: 40px;
+    text-align: center;
+}
 
+.notes-box {
+    padding: 30px;
+    margin: 20px 50px;
+    color: white;
+    border-radius: 20px;
+    background-color: #005e89;
+}
 
+.notes-box table {
+    width: 100%;
+    text-align: left;
+}
 
 #story {
     /*Cosmetics*/
@@ -245,6 +263,11 @@ footer {
     #journey {
         padding: 20px;
         margin: 20px;
+    }
+
+    .notes-box {
+        padding: 20px;
+        margin: 15px 20px;
     }
 
     #story {
