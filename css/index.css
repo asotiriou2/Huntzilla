@@ -205,6 +205,14 @@ footer {
     color: white;
     gap: 20px;
 }
+#team,
+#marketing {
+    align-items: center;
+    color: white;
+    gap: 10px;
+    margin-top: 20px;
+}
+
 /*.project-information > p {*/
 /*    color: #bdbdbd !important;*/
 /*    font-size: 25px;*/
@@ -423,4 +431,27 @@ footer {
 
 #space {
     padding: 5px;
+}
+
+/* On phones the three buttons and the social media posts didn't fit side by side, so stack them */
+@media screen and (max-width: 600px) {
+    #navigation ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .social-widgets {
+        flex-direction: column;
+        max-height: none;
+        transform: none;
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .post {
+        width: 100%;
+        transform: none;
+        box-sizing: border-box;
+    }
 }
