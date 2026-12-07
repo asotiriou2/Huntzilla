@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <title>Title</title>
+        <title>Huntzilla - Heuristic Evaluation</title>
     </head>
     <style>
         .tg{border-collapse:collapse}
@@ -52,110 +52,95 @@
                 <td class="tg-gc10">1</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">Leaving the answer box empty and pressing Submit shows a browser pop-up, but every other mistake on this page shows a red message under the question.</td>
+                <td class="tg-gc10">4</td>
+                <td class="tg-gc10">Submit a text or number question without typing an answer.</td>
+                <td class="tg-gc10">question.html</td>
+                <td class="tg-gc10">Pressing Submit with the answer box empty.</td>
+                <td class="tg-gc10">2</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">The browser tab on the question page just says "App", so you can't tell from the tab which page you are on.</td>
+                <td class="tg-gc10">4</td>
+                <td class="tg-gc10">Play a question with other tabs open.</td>
+                <td class="tg-gc10">question.html</td>
+                <td class="tg-gc10">Looking at the tab title while playing.</td>
+                <td class="tg-gc10">1</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">The How to Play box talks about walking on a map and catching monsters, which has nothing to do with our quiz game.</td>
+                <td class="tg-gc10">2, 10</td>
+                <td class="tg-gc10">Read the help before starting a treasure hunt.</td>
+                <td class="tg-gc10">app.html (help box)</td>
+                <td class="tg-gc10">Opening Help on the treasure hunt page and reading it.</td>
+                <td class="tg-gc10">3</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">The Help button on the question page does nothing when you press it.</td>
+                <td class="tg-gc10">10</td>
+                <td class="tg-gc10">Look for help in the middle of a question.</td>
+                <td class="tg-gc10">question.html</td>
+                <td class="tg-gc10">Pressing Help during a game.</td>
+                <td class="tg-gc10">3</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">In the phone menu, Help goes to help.html, which doesn't exist, so the player gets a 404 page.</td>
+                <td class="tg-gc10">10</td>
+                <td class="tg-gc10">Look for help on a phone.</td>
+                <td class="tg-gc10">app.html (phone menu)</td>
+                <td class="tg-gc10">Opening the menu at phone size and tapping Help.</td>
+                <td class="tg-gc10">3</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">Pressing Treasure Hunt in the menu during a game deletes the session and the score without any warning, so the game is lost.</td>
+                <td class="tg-gc10">3, 5</td>
+                <td class="tg-gc10">Go back to the treasure hunt page while a game is running.</td>
+                <td class="tg-gc10">app.html (scripts/app.js)</td>
+                <td class="tg-gc10">Clicking Treasure Hunt in the menu mid-game, then trying to get back to the question.</td>
+                <td class="tg-gc10">4</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">When the last question is answered or the time runs out, the page jumps straight to the leaderboard with no message saying the hunt is over.</td>
+                <td class="tg-gc10">1</td>
+                <td class="tg-gc10">Finish a treasure hunt.</td>
+                <td class="tg-gc10">question.html and leaderboard.html</td>
+                <td class="tg-gc10">Playing a hunt to the end and letting the timer run out.</td>
+                <td class="tg-gc10">3</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">Answers are put straight into the web address, so an answer with &amp;, #, + or ? reaches the server cut short and is marked wrong even if it's right.</td>
+                <td class="tg-gc10">5</td>
+                <td class="tg-gc10">Answer a text question that has a symbol in it.</td>
+                <td class="tg-gc10">question.html (scripts/question.js)</td>
+                <td class="tg-gc10">Reading how question.js builds the link that sends the answer.</td>
+                <td class="tg-gc10">3</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">Errors from the server are shown in a browser pop-up using the server's own wording, which doesn't tell the player what to do next.</td>
+                <td class="tg-gc10">9</td>
+                <td class="tg-gc10">Answer a question after the session has ended.</td>
+                <td class="tg-gc10">question.html (scripts/question.js)</td>
+                <td class="tg-gc10">Reading how question.js handles an error reply from the server.</td>
+                <td class="tg-gc10">2</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">After scanning a QR code the text only shows under the camera, so the player has to remember it and type it into the answer box.</td>
+                <td class="tg-gc10">6, 7</td>
+                <td class="tg-gc10">Answer a question with a QR code.</td>
+                <td class="tg-gc10">question.html (QR scanner)</td>
+                <td class="tg-gc10">Reading what the scanner does with the scanned text in util.js.</td>
+                <td class="tg-gc10">2</td>
             </tr>
             <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-            </tr>
-            <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-            </tr>
-            <tr>
-                <td class="tg-3vhn"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
-                <td class="tg-gc10"></td>
+                <td class="tg-3vhn">The Skip button is shown on every question, even ones that can't be skipped, and you only find out after pressing it.</td>
+                <td class="tg-gc10">5</td>
+                <td class="tg-gc10">Skip a question.</td>
+                <td class="tg-gc10">question.html</td>
+                <td class="tg-gc10">Pressing Skip on a question that can't be skipped.</td>
+                <td class="tg-gc10">1</td>
             </tr>
             </tbody>
         </table>
+        <p>The heuristic numbers match the picture above. Severity: 0 = not a problem, 1 = cosmetic, 2 = minor, 3 = major, 4 = must be fixed before release.</p>
     </body>
 </html>
