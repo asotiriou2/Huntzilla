@@ -1,14 +1,13 @@
 const scoreElement = document.getElementById('score');
 const scoreRequestedElement = document.getElementById('scoreRequested');
 const scoreReceivedElement = document.getElementById('scoreReceived');
-const scoreItemsElement = document.getElementById('scoreItems');
 const testResultElement = document.getElementById('testResult');
 
 function testManual() {
 
-    scoreItemsElement.innerHTML = '';
 
-    //Get the size parameter from the input:
+
+    //Get the score parameter from the input:
     let score = scoreElement.value;
     scoreRequestedElement.innerHTML = score;
 
@@ -34,12 +33,12 @@ function testManual() {
 
         });
 
-    console.log(score);
+
 }
 
 async function testAuto() {
     document.getElementById("test-results-table").innerHTML = "<tr>\n" +
-        "        <th>Input (size)</th>\n" +
+        "        <th>Input (score)</th>\n" +
         "        <th>Expected</th>\n" +
         "        <th>Computed/Actual</th>\n" +
         "        <th>Passed</th>\n" +
