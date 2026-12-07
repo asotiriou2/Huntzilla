@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Leaderboard unit testing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="./media/logo2.png" />
+</head>
+<body>
+<h1>This is the Score Test</h1>
+
+<h2>Manual Testing</h2>
+
+<input id="score" placeholder="Enter the player score" />
+<input type="button" value="Test" onClick="testManual()" />
+
+<p>
+    You requested a score of <span id="scoreRequested">X</span> and got an actual score of <span id="scoreReceived">Y</span>
+
+</p>
+
+<p>Test Result: <span id="testResult">Pending</span></p>
+
+<ol id="scoreItems"></ol>
+
+<hr />
+
+<h2>Automated testing</h2>
+
+<input type="button" value="Run Auto Tests" onClick="testAuto()" />
+
+<br />
+
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input (size)</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+<script src="scripts/score-test.js"></script>
+</body>
+</html>
