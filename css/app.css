@@ -41,10 +41,11 @@ header nav ul {
     gap: 50px;
 }
 
-#logo h1 {
+#logo a {
     color: #ffd700;
     font-family: "Bahiana", cursive;
     font-size: 60px;
+    text-decoration: none;
 }
 
 #logozilla {
@@ -57,7 +58,7 @@ header nav ul {
     display: inline-block;
 }
 
-.menu-option a {
+.menu-option a.nav-button {
     display: inline-block;
     text-decoration: none;
     font-size: 15px;
@@ -72,7 +73,7 @@ header nav ul {
     border: black 2px solid;
 }
 
-.menu-option a:hover {
+.menu-option a.nav-button:hover {
     background-color: var(--button-hover-bg);
     color: white;
 }
@@ -93,13 +94,14 @@ main {
 
 #glory{
     text-shadow: black 3px 3px 3px;
+    text-align: center;
 }
 
 #game-not-started {
     border: #007bb3 5px solid;
     border-radius: 20px;
     padding: 40px 60px;
-    background-color: rgba(0, 123, 179, 0.15)
+    background-color: rgba(0, 123, 179, 0.15);
 }
 #jingle {
 }
@@ -117,11 +119,11 @@ main {
     box-shadow: 0 5px 10px rgb(60 60 60 / 0.49);
     gap: 30px;
     max-width: 1500px;
-    max-height: 900px;
     border-radius: 15px;
     position: relative;
     width: 100%;
-    height: 100%;
+    overflow: hidden;
+    padding: 20px;
 }
 #game-not-started[aria-hidden="true"],
 #game-started[aria-hidden="true"] {
@@ -178,10 +180,10 @@ main {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    overflow: hidden;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 30px;
     overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 #game-started #breadcrumb {
@@ -528,27 +530,58 @@ main {
     padding: 15px;
     width: 300px;
 }
+
+#desktop-nav #logo img{
+    display: none;
+}
+@media screen and (min-width: 850px){
+    #game-not-started,
+    #game-started{
+        height: 750px;
+    }
+}
+
+@media screen and (min-width: 1200px){
+    #game-not-started,
+    #game-started{
+        height: 900px;
+    }
+}
+
 /*Media Queries*/
 @media screen and (max-width: 1700px) {
     #game-started,
     #game-not-started {
         max-width: 1350px;
-        max-height: 900px;
     }
 }
 @media screen and (max-width: 1500px) {
     #game-started,
     #game-not-started {
         max-width: 1250px;
-        max-height: 900px;
     }
 }
-
+@media screen and (max-width: 1450px){
+    /*#desktop-nav #logo{*/
+    /*    position: initial;*/
+    /*    transform: none;*/
+    /*}*/
+    /*#desktop-nav #logo h1{*/
+    /*    display: none;*/
+    /*}*/
+    /*#desktop-nav #logo img{*/
+    /*    display: inline-block;*/
+    /*    width: 100px;*/
+    /*    height: auto;*/
+    /*}*/
+    #desktop-nav #nav-back{
+        display: none;
+    }
+}
 @media screen and (max-width: 1350px) {
     #game-started,
     #game-not-started {
         max-width: 1100px;
-        max-height: 900px;
     }
     #logozilla {
         height: 300px;
@@ -564,7 +597,6 @@ main {
     #game-started,
     #game-not-started {
         max-width: 1000px;
-        max-height: 800px;
     }
     #logozilla {
         height: 250px;
@@ -574,7 +606,6 @@ main {
     #game-started,
     #game-not-started {
         max-width: 900px;
-        max-height: 700px;
     }
     #logozilla {
         height: 200px;
@@ -593,7 +624,7 @@ main {
         font-size: 25px;
     }
     #go-back {
-        top: 100px !important;
+        top: 20px !important;
     }
 }
 
@@ -601,7 +632,6 @@ main {
     #game-started,
     #game-not-started {
         max-width: 800px;
-        max-height: 650px;
     }
     #logozilla {
         height: 175px;
@@ -614,7 +644,6 @@ main {
     #game-started,
     #game-not-started {
         max-width: 750px;
-        max-height: 600px;
     }
     #game-started,
     #game-not-started {
@@ -647,7 +676,7 @@ main {
 @media screen and (max-width: 780px) {
     #game-started {
         max-width: 700px;
-        max-height: 570px;
+        /*max-height: 570px;*/
     }
     #game-started .treasure-hunt-button {
         padding: 5px 10px;
@@ -700,6 +729,11 @@ main {
         padding: 15px;
         max-width: 150px;
         width: 100%;
+    }
+}
+@media screen and (max-width: 480px){
+    .treasure-hunt-button{
+        max-width: 100% !important;
     }
 }
 @media screen and (max-width: 400px) {

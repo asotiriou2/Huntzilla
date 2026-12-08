@@ -289,7 +289,7 @@ export const getLocation = () => {
                     alert("Location timed out. Please try again.");
                     break;
                 default:
-                    alert("An unknown error has occurred.");
+                    alert("An error occurred while trying to access your location. Make sure that you allowed the browser to access your location");
             }
             reject(err);
         }
