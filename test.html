@@ -25,29 +25,32 @@
     <main>
         <h1 id="testpage">This is the Testing Page</h1>
         <p id="first-paragraph">Choose Below The Type Of Testing You Want To Do:</p>
-        <button class="tablink" onclick="openpage('unit-testing', this, 'red')">UnitTesting</button>
-        <button class="tablink" onclick="openpage('user-acceptance', this, 'grey')">UserAcceptance</button>
-        <button class="tablink" onclick="openpage('heuristics-evaluation', this, 'green')">heuristicsEvaluation</button>
+        <button class="tablink" onclick="openpage('unit-testing', this)">UnitTesting</button>
+        <button class="tablink" onclick="openpage('user-acceptance', this)">UserAcceptance</button>
+        <button class="tablink" onclick="openpage('heuristics-evaluation', this)">heuristicsEvaluation</button>
 
-        <div id="unitTesting" class="tabcontent">
-            <a class="link" href="LeaderboardTest.html">Leaderboard Test</a>
-            <a class="link" href="question-unit-test.html">Question Test</a>
-            <a class="link" href="scoretest.html">Score Test </a>
+        <div id="unitTesting" class="tabcontent" style="display: none">
+            <div id="ut-container">
+                <a class="link" href="LeaderboardTest.html">Leaderboard Test</a>
+                <a class="link" href="question-unit-test.html">Question Test</a>
+                <a class="link" href="scoretest.html">Score Test </a>
+            </div>
+
             <p>Unit Testing is when you test the different component of the web app</p>
         </div>
 
-        <div id="userAcceptance" class="tabcontent">
-            <a class="link" href="UserAcceptance.html">UserAcceptance</a>
+        <div id="userAcceptance" class="tabcontent" style="display: none;">
+            <a class="link" href="UserAcceptance.html">User Acceptance</a>
             <p>This is the testing for the users</p>
         </div>
 
-        <div id="HeuristicsEvaluation" class="tabcontent">
-            <a class="link" href="heuristicEvaluation.html">heuristics Evaluation</a>
+        <div id="HeuristicsEvaluation" class="tabcontent" style="display: none;">
+            <a class="link" href="heuristicEvaluation.html">Heuristics Evaluation</a>
             <p>Guidelines of Testing</p>
         </div>
 
         <script>
-            function openpage(pageName, element, colour) {
+            function openpage(pageName, element) {
                 var i, tabcontent, tablink;
                 tabcontent = document.getElementsByClassName("tabcontent");
                 for (i = 0; i < tabcontent.length; i++) {
@@ -57,8 +60,7 @@
                 for (i = 0; i < tablink.length; i++) {
                     tabcontent[i].style.display = "none";
                     if (tablink[i] === element) {
-                        tabcontent[i].style.display = "block";
-                        tabcontent[i].style.backgroundColor = colour;
+                        tabcontent[i].style.display = "flex";
                     }
                 }
             }
