@@ -1,4 +1,4 @@
-import {fetchAvailableTreasureHunts, getSessionCookie, API_URL, getPlayerScore, musicHandler, hamburgerButtonHandler} from "./util.js";
+import {fetchAvailableTreasureHunts, getSessionCookie, API_URL, getPlayerScore, musicHandler, hamburgerButtonHandler, hoursToMilliseconds} from "./util.js";
 const table = document.getElementById("leaderboard-table");
 const treasureHuntContainer = document.getElementById("treasure-hunts");
 const leaderboardHeading = document.querySelector("#leaderboard > h3");
@@ -107,7 +107,7 @@ if (session && session.key && session.value){
                         scoreContainer.innerHTML = playerScore.score;
                         bubble.appendChild(scoreContainer)
                         const completionTimeContainer = document.createElement("div");
-                        completionTimeContainer.innerHTML = new Date(playerScore.completionTime).toUTCString();
+                        completionTimeContainer.innerHTML = (playerScore.completionTime === 0) ? "Still Going" : new Date(playerScore.completionTime + hoursToMilliseconds(2)).toUTCString().replace("GMT", "");
                         bubble.appendChild(completionTimeContainer);
                         playerRank.appendChild(bubble);
                     }
@@ -151,6 +151,34 @@ if (session && session.key && session.value){
                            treasureHuntContainer.ariaHidden = "true";
                            huntButton.classList.remove("loading");
                            huntButton.innerHTML = `${hunt.name}`;
+
+                           const lastPlayer = findPlayerFromLeaderboard(leaderboardData.leaderboard);
+                            if (lastPlayer){
+                                playerScore.player = lastPlayer.player;
+                                playerScore.score = lastPlayer.score;
+                                playerScore.completionTime = lastPlayer.completionTime;
+                                playerScore.rank = lastPlayer.rank;
+                            }
+                           if (!playerScore.isEmpty()){
+                               const bubble = document.createElement("div");
+                               bubble.classList.add("bubble");
+                               console.log(playerScore);
+                               playerRank.ariaHidden = "false";
+                               const rankContainer = document.createElement("div");
+                               rankContainer.innerHTML = playerScore.rank;
+                               bubble.appendChild(rankContainer);
+                               const playerContainer = document.createElement("div");
+                               playerContainer.innerHTML = playerScore.player;
+                               bubble.appendChild(playerContainer);
+                               const scoreContainer = document.createElement("div");
+                               scoreContainer.innerHTML = playerScore.score;
+                               bubble.appendChild(scoreContainer)
+                               const completionTimeContainer = document.createElement("div");
+                               completionTimeContainer.innerHTML = (playerScore.completionTime === 0) ? "Not finished in time" : new Date(playerScore.completionTime + hoursToMilliseconds(2)).toUTCString().replace("GMT", "");
+                               bubble.appendChild(completionTimeContainer);
+                               playerRank.appendChild(bubble);
+                           }
+                           // console.log(findPlayerFromLeaderboard(leaderboardData.leaderboard));
                        });
 
                });
@@ -158,4 +186,21 @@ if (session && session.key && session.value){
         } );
 }
 
+const findPlayerFromLeaderboard = (leaderboard) => {
+    const lastSessionPlayer = JSON.parse(localStorage.getItem("treasureHuntPlayer")).name;
+    console.log(lastSessionPlayer);
+
+    for (let i=0; i<leaderboard.length; i++){
+        if (leaderboard[i].player === lastSessionPlayer){
+
+            return {
+                player: leaderboard[i].player,
+                score: leaderboard[i].score,
+                rank: i +1,
+                completionTime: leaderboard[i].completionTime
+            };
+        }
+    }
+    return null;
+}
 // musicHandler();

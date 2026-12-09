@@ -31,6 +31,7 @@ const mcqButtons = document.querySelector("#mcq-answer .buttons");
 const closeModalButton = document.getElementById("close-modal");
 const cameraModal = document.getElementById("camera-modal");
 const qrButton = document.getElementById("qr-button");
+const sessionFinishedModalScore = document.getElementById("session-finished-score");
 
 // If currentscore exists in local storage display it
 if(localStorage.getItem("currentscore") !== null) {
@@ -266,8 +267,9 @@ if (!sessionCookie){
                     localStorage.setItem("treasure-hunt-ended", "true");
                     sessionFinishedModal.classList.remove("hidden");
                     gameStarted.classList.add("ended");
+                    sessionFinishedModalScore.innerHTML = `Score: ${currentscore}`;
                     console.log("Completed?" +data.completed);
-
+                    score.innerHTML = currentscore;
                     return;
                 }
                 //Update the current question result(correct or incorrect or skipped) of the questions object in local storage
@@ -309,6 +311,8 @@ if (!sessionCookie){
                 localStorage.setItem("treasure-hunt-ended", "true");
                 sessionFinishedModal.classList.remove("hidden");
                 gameStarted.classList.add("ended");
+                sessionFinishedModalScore.innerHTML = `Score: ${currentscore}`;
+                score.innerHTML = currentscore;
                 return;
             }
             // Update the current score

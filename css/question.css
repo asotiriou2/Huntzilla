@@ -543,7 +543,11 @@ border: #007bb3 4px solid;
     opacity: 0;
     z-index: -1;
 }
-
+#session-finished-modal #session-finished-score{
+    font-size: 25px;
+    color: #3eb313;
+    font-weight: 550;
+}
 @media screen and (max-width: 1150px) {
     #question-panel {
         margin-top: 100px;
@@ -623,6 +627,9 @@ border: #007bb3 4px solid;
     }
     #session-finished-modal p{
         font-size: 15px;
+    }
+    #session-finished-modal #session-finished-score{
+        font-size: 20px;
     }
     #session-finished-modal #visit-leaderboard {
         font-size: 17px;
@@ -715,6 +722,9 @@ border: #007bb3 4px solid;
     #session-finished-modal h1{
         font-size: 20px;
     }
+    #session-finished-modal #session-finished-score{
+        font-size: 18px;
+    }
     #session-finished-modal p{
         font-size: 15px;
     }
@@ -732,6 +742,9 @@ border: #007bb3 4px solid;
     }
     #session-finished-modal h1{
         font-size: 18px;
+    }
+    #session-finished-modal #session-finished-score{
+        font-size: 15px;
     }
     #session-finished-modal p{
         font-size: 13px;

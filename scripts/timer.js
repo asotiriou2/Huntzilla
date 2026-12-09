@@ -1,4 +1,9 @@
 import {getSessionCookie} from "./util.js";
+const sessionFinishedModal = document.getElementById("session-finished-modal");
+const gameStarted = document.getElementById("game-started");
+const score = document.getElementById("score");
+const sessionFinishedModalScore = document.getElementById("session-finished-score");
+
 export const timeHandler = () => {
 
     let endTime = localStorage.getItem("treasure-hunt-end-time");
@@ -18,11 +23,16 @@ export const timeHandler = () => {
 
             if (secondsLeft <= 0) {
                 document.getElementById("time-left").textContent = "Time's up!";
-                document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-                localStorage.removeItem("currentscore");
-                localStorage.removeItem("treasure-hunt-time");
-                localStorage.removeItem("treasure-hunt-end-time");
-                location.href = "leaderboard.html";
+                localStorage.setItem("treasure-hunt-ended", "true");
+                sessionFinishedModal.classList.remove("hidden");
+                gameStarted.classList.add("ended");
+                score.innerHTML = localStorage.getItem("currentscore");
+                sessionFinishedModalScore.innerHTML = `Score: ${localStorage.getItem("currentscore")}`;
+                // document.cookie = "treasure-hunt-session=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                // localStorage.removeItem("currentscore");
+                // localStorage.removeItem("treasure-hunt-time");
+                // localStorage.removeItem("treasure-hunt-end-time");
+                // location.href = "leaderboard.html";
                 return;
             }
 

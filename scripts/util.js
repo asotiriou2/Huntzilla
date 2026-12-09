@@ -311,3 +311,11 @@ export const getLocation = () => {
 export const minutesToMilliseconds = (minutes) => {
     return minutes * 60 * 1000;
 }
+/**
+ *  Takes hours as a number and returns its equivalent to milliseconds
+ * @param hours
+ * @returns {number}
+ */
+export const hoursToMilliseconds = (hours) => {
+    return minutesToMilliseconds(hours * 60);
+}
