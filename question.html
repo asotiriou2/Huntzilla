@@ -258,8 +258,14 @@
                         </div>
                     </div>
                     <div id="buttons">
-                        <button id="submit-answer">Submit</button>
-                        <button id="skip" aria-hidden="true">Skip</button>
+                        <div id="submit-parent">
+                            <button id="submit-answer">Submit</button>
+                            <div class="loader hidden"></div>
+                        </div>
+                        <div id="skip-parent">
+                            <button id="skip" aria-hidden="true">Skip</button>
+                            <div class="loader hidden"></div>
+                        </div>
                     </div>
                     <p id="error" aria-hidden="true"></p>
                 </div>

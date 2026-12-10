@@ -21,6 +21,8 @@ const score = document.getElementById("score");
 let currentscore = 0;
 const sessionFinishedModal = document.getElementById("session-finished-modal");
 const visitLeaderboard = document.getElementById("visit-leaderboard");
+const submitLoader = document.querySelector("#submit-parent .loader");
+const skipLoader = document.querySelector("#skip-parent .loader");
 
 // Inputs
 const integerInput = document.getElementById("integer");
@@ -247,6 +249,10 @@ if (!sessionCookie){
                     alert(locationData.errorMessages);
                 }
             }
+            // Set submit button in loading state and disabled state
+            submitAnswerButton.disabled = true;
+            submitAnswerButton.innerText= "Please wait...";
+            submitLoader.classList.remove("hidden");
             // Answer the question using the /answer endpoint to the API
             // If the question required location, a /location call happens first before the /answer call
             const response = await fetch(ANSWER_URL);
@@ -292,6 +298,10 @@ if (!sessionCookie){
                 alert(data.errorMessages);
                 location.reload();
             }
+            submitAnswerButton.disabled = false;
+            submitAnswerButton.innerText = "Submit";
+            submitLoader.classList.add("hidden");
+
         });
         // Skip question button event listener
         skipButton.addEventListener("click", async () => {
@@ -301,9 +311,14 @@ if (!sessionCookie){
                 error.innerText = "You cannot skip this question.";
                 return;
             }
+            skipButton.disabled = true;
+            skipLoader.classList.remove("hidden");
             // Question can be skipped
             // Skip question api call
             const data = await skipQuestion(sessionCookie.value);
+            skipButton.disabled = false;
+            skipButton.classList.add("hidden");
+
             // If the question that  was skipped was the last question
             // Remove session cookie and treasure-hunt-time / treasure-hunt-end-time
             // Redirect to leaderboard.html

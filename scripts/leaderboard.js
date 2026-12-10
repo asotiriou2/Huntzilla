@@ -3,6 +3,7 @@ const table = document.getElementById("leaderboard-table");
 const treasureHuntContainer = document.getElementById("treasure-hunts");
 const leaderboardHeading = document.querySelector("#leaderboard > h3");
 const playerRank = document.getElementById("player-rank");
+const leaderboardScore = document.getElementById("leaderboard_score");
 
 //If there is an available session load the leaderboard
 //Otherwise show treasure hunts for the user to pick
@@ -78,6 +79,7 @@ if (session && session.key && session.value){
             console.log(leaderboardData);
             console.log(Object.keys(leaderboardData.leaderboard[0]));
             buildTable(leaderboardData.leaderboard);
+            leaderboardScore.style.display = "block";
             table.ariaHidden = "false";
             leaderboardHeading.ariaHidden = "false";
             getPlayerScore(session.value)
@@ -148,6 +150,7 @@ if (session && session.key && session.value){
                            buildTable(leaderboardData.leaderboard);
                            table.ariaHidden = "false";
                            leaderboardHeading.ariaHidden = "false";
+                           leaderboardScore.style.display = "block";
                            treasureHuntContainer.ariaHidden = "true";
                            huntButton.classList.remove("loading");
                            huntButton.innerHTML = `${hunt.name}`;

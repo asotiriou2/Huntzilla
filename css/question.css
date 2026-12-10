@@ -431,6 +431,7 @@ border: #007bb3 4px solid;
     color: black;
     font-weight: 550;
     display: none;
+    text-align: center;
 }
 
 #camera-modal #camera-container #camera-info.show {
@@ -548,6 +549,74 @@ border: #007bb3 4px solid;
     color: #3eb313;
     font-weight: 550;
 }
+#submit-answer:disabled,
+#skip:disabled{
+    cursor: not-allowed;
+    position: relative;
+    color: black;
+}
+#submit-answer:disabled::after,
+#skip:disabled::after{
+   position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255 255 255 / 0.99);
+    border-radius: inherit;
+    color: black;
+    vertical-align: center;
+}
+#submit-answer:disabled::before,
+#skip:disabled::before{
+    position: absolute;
+    content: "Please wait...";
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    white-space: nowrap;
+}
+#skip:disabled::before{
+   content: "Skip";
+}
+#buttons #submit-parent,
+#buttons #skip-parent{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/*Reference: https://css-loaders.com/spinner/*/
+#buttons #submit-parent .loader,
+#buttons #skip-parent .loader{
+    position: absolute;
+    /*transform: translate(-50%, -50%);*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+            radial-gradient(farthest-side, #525252 94%,#0000) top/8px 8px no-repeat,
+            conic-gradient(#0000 30%, #444444);
+    -webkit-mask: radial-gradient(farthest-side,#0000 calc(100% - 8px), #565656 0);
+    animation: l13 1s infinite linear;
+    top: 50%;
+    left: 50%;
+}
+#buttons #submit-parent .loader.hidden,
+#buttons #skip-parent .loader.hidden{
+    display: none;
+}
+
+
+@keyframes l13{
+    0%{  transform: translate(-50%, -50%) rotate(0turn) }
+    100%{ transform: translate(-50%, -50%) rotate(1turn) }
+}
 @media screen and (max-width: 1150px) {
     #question-panel {
         margin-top: 100px;
@@ -600,14 +669,15 @@ border: #007bb3 4px solid;
         padding: 12px;
     }
 
+    #buttons{
+        margin-top: 25px;
+    }
     #submit-answer
     {
         width: 250px;
-        margin-top: 25px;
         padding: 11px;
     }
     #skip{
-        margin-top: 25px;
         padding: 11px;
     }
 
