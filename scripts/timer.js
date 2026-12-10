@@ -10,14 +10,16 @@ export const timeHandler = () => {
     let sessionCookie = getSessionCookie();
     let treasureHuntTime = localStorage.getItem("treasure-hunt-time");
     console.log(endTime, sessionCookie, sessionCookie.value, treasureHuntTime);
-
     if (sessionCookie && sessionCookie.value && treasureHuntTime){
 
         if (!endTime) {
             endTime = Date.now() + parseInt(treasureHuntTime);
+            // console.log("no end time creating one now");
+            // endTime = Date.now() + 5000;
+            // console.log(endTime.toUTCString());
             localStorage.setItem("treasure-hunt-end-time", endTime);
         }
-
+        console.log(endTime.toUTCString());
         setInterval(function () {
             let secondsLeft = Math.floor((endTime - Date.now()) / 1000);
 
@@ -25,6 +27,8 @@ export const timeHandler = () => {
                 document.getElementById("time-left").textContent = "Time's up!";
                 localStorage.setItem("treasure-hunt-ended", "true");
                 sessionFinishedModal.classList.remove("hidden");
+                const sessionEndedHeading = document.querySelector("#session-finished-modal h1");
+                sessionEndedHeading.textContent = "Times Up :(";
                 gameStarted.classList.add("ended");
                 score.innerHTML = localStorage.getItem("currentscore");
                 sessionFinishedModalScore.innerHTML = `Score: ${localStorage.getItem("currentscore")}`;
