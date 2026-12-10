@@ -1,8 +1,7 @@
 const cacheName = "huntzilla-app";
 const filesToCache = [
-    '/',
     'index.html',
-    'app.hmtl',
+    'app.html',
     "heuristicEvaluation.html",
     "HTML-Structure-Template.html",
     "leaderboard.html",
@@ -18,7 +17,7 @@ const filesToCache = [
     "UserAcceptance.html",
     "Stories/Ali-Adnan-Story.html",
     "Stories/Andreas-Sotiriou-Story.html",
-    "Stories/Andreas-William-Stavri-Story.html",
+    "Stories/Andreas-Williiam-Stavri-Story.html",
     "Stories/Emmanuel-Nwajei-Story.html",
     "Stories/Jeffers-Oneil-Aburime-Story.html",
     "css/app.css",
@@ -58,4 +57,19 @@ const filesToCache = [
     "scripts/score-test.js",
     "scripts/timer.js",
     "scripts/util.js"
-]
+];
+
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        caches.open(cacheName).then((cache) => {
+            return cache.addAll(filesToCache);
+        })
+    );
+});
+self.addEventListener("fetch", (event) => {
+    event.respondWith(
+        caches.match(event.request).then((response) => {
+            return response || fetch(event.request);
+        })
+    );
+});
