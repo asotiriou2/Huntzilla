@@ -9,7 +9,7 @@
     box-shadow: 0 5px 10px rgb(60 60 60 / 0.49);
     gap: 30px;
     min-width: 1500px;
-    height: 1100px;
+    height: 900px;
     border-radius: 15px;
     position: relative;
     background-color: #111019;
@@ -47,7 +47,7 @@
     font-size: 18px;
     max-width: 1200px;
     /*max-height: 1100px;*/
-    overflow-y: scroll;
+    /*overflow-y: scroll;*/
     gap: 10px;
 }
 #leaderboard-table thead {
@@ -58,7 +58,7 @@
 }
 #leaderboard-table tbody {
     width: 100%;
-    overflow-y: scroll;
+    /*overflow-y: scroll;*/
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -76,17 +76,22 @@
 #leaderboard-table tbody tr:nth-child(even) {
     background-color: #211f29;
 }
-#leaderboard-table td {
+#leaderboard-table td,
+.bubble div{
     padding: 10px;
     text-align: center;
 }
 #leaderboard-table thead tr td:first-child {
     text-align: left;
 }
-#leaderboard-table tbody td.player {
+#leaderboard-table tbody td.player,
+#player-rank .player{
     display: flex;
     align-items: center;
     gap: 20px;
+}
+#player-rank > p{
+    color: #e8be3c;
 }
 #leaderboard-table tbody tr {
     transition: border 0.15s ease-in;
@@ -95,7 +100,8 @@
 #leaderboard-table tbody tr:hover {
     border: 1px solid white;
 }
-#leaderboard-table tbody td.player span:first-child {
+#leaderboard-table tbody td.player span:first-child,
+#player-rank .player span:first-child{
     background-color: #37323b;
     padding: 7px 12px;
     border-radius: 10px;
@@ -113,11 +119,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 20px;
     margin-top: 200px;
-    height: 500px;
-    overflow-y: scroll;
+    height: auto;
+    max-height: 500px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: white transparent;
 }
 #leaderboard #treasure-hunts[aria-hidden="true"] {
     display: none;
@@ -140,6 +149,7 @@
 #leaderboard #treasure-hunts p {
     font-size: 20px;
     margin-bottom: 30px;
+    text-align: center;
 }
 #leaderboard h3[aria-hidden="true"] {
     display: none;
@@ -172,17 +182,17 @@
     margin-bottom: 50px;
     max-height: 1100px;
     overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: gray transparent;
 }
 #player-rank {
     width: 100%;
-    background-color: rgb(48 27 79);
+    background-color: #32293b ;
     position: sticky;
     bottom: 0;
     z-index: 10;
     color: white;
     padding: 10px;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
     /*border-radius: 15px;*/
     font-size: 18px;
     display: flex;
@@ -191,6 +201,8 @@
     justify-content: center;
     gap: 20px;
     transition: opacity 0.5s ease-in;
+    border-top: 1px solid white;
+    border-radius: 10px;
 }
 #player-rank[aria-hidden="false"] {
     opacity: 1;
@@ -199,20 +211,32 @@
     opacity: 0;
 }
 .bubble {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
     width: 100%;
 }
 
+@media screen and (max-width: 1650px){
+    #leaderboard{
+        min-width: 1200px;
+    }
+}
+@media screen and (max-width: 1300px){
+    #leaderboard{
+        min-width: 1000px;
+    }
+}
+@media screen and (max-width: 1045px){
+    #leaderboard{
+        min-width: 800px;
+    }
+}
 /* On phones the leaderboard was 1500px wide, so let it fit the screen instead */
 @media screen and (max-width: 800px) {
     #leaderboard {
         min-width: 0;
         width: 100%;
-        height: auto;
-        min-height: 100vh;
+        max-height: 700px;
         font-size: 20px;
     }
 
@@ -224,10 +248,44 @@
     #leaderboard #treasure-hunts > button {
         min-width: 0;
         width: 100%;
+        font-size: 18px;
     }
-
-    #leaderboard-table {
+    #treasure-hunts p{
+        font-size: 18px !important;
+    }
+    #leaderboard-table,
+    .bubble{
         width: 100%;
         font-size: 15px;
+    }
+}
+@media screen and (max-width: 400px){
+    #leaderboard{
+        width: 100%;
+    }
+    #leaderboard #treasure-hunts{
+        width: 100% !important;
+    }
+    #leaderboard #leaderboard_score{
+        width: 90%;
+    }
+    #leaderboard #treasure-hunts > button{
+        width: 100%;
+    }
+    #leaderboard #leaderboard-table{
+        width: 100%;
+    }
+    #leaderboard-table tr,
+    .bubble{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    #leaderboard-table tr .player,
+    .bubble .player{
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
     }
 }

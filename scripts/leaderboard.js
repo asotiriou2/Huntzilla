@@ -58,7 +58,7 @@ const buildTable = (leaderboard) => {
                 }
                 td.appendChild(column);
             }else if (j === Object.values(leaderboard[i]).length - 1){
-                rank.innerText = new Date(Object.values(leaderboard[i])[j]).toUTCString();
+                rank.innerText = new Date(Object.values(leaderboard[i])[j] + hoursToMilliseconds(2)).toUTCString().replace("GMT", "");
                 td.appendChild(rank);
             }else{
                 column.innerText = `${Object.values(leaderboard[i])[j]}`;
@@ -100,11 +100,9 @@ if (session && session.key && session.value){
                         console.log(playerScore);
                         playerRank.ariaHidden = "false";
                         const rankContainer = document.createElement("div");
-                        rankContainer.innerHTML = playerScore.rank;
+                        rankContainer.innerHTML = `<span>${playerScore.rank}</span><span>${playerScore.player}</span>`;
+                        rankContainer.className = "player";
                         bubble.appendChild(rankContainer);
-                        const playerContainer = document.createElement("div");
-                        playerContainer.innerHTML = playerScore.player;
-                        bubble.appendChild(playerContainer);
                         const scoreContainer = document.createElement("div");
                         scoreContainer.innerHTML = playerScore.score;
                         bubble.appendChild(scoreContainer)
@@ -168,11 +166,12 @@ if (session && session.key && session.value){
                                console.log(playerScore);
                                playerRank.ariaHidden = "false";
                                const rankContainer = document.createElement("div");
-                               rankContainer.innerHTML = playerScore.rank;
+                               rankContainer.innerHTML = `<span>${playerScore.rank}</span><span>${playerScore.player}</span>`;
+                               rankContainer.className = "player";
                                bubble.appendChild(rankContainer);
-                               const playerContainer = document.createElement("div");
-                               playerContainer.innerHTML = playerScore.player;
-                               bubble.appendChild(playerContainer);
+                               // const playerContainer = document.createElement("div");
+                               // playerContainer.innerHTML = playerScore.player;
+                               // bubble.appendChild(playerContainer);
                                const scoreContainer = document.createElement("div");
                                scoreContainer.innerHTML = playerScore.score;
                                bubble.appendChild(scoreContainer)

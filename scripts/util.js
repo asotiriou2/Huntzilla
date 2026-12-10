@@ -70,7 +70,7 @@ export const musicHandler = () => {
  * @returns {Promise<any>}
  */
 export const fetchAvailableTreasureHunts = async () => {
-    const response = await fetch(`${API_URL}/list?include-finished`);
+    const response = await fetch(`${API_URL}/list`);
     return await response.json();
 };
 
@@ -243,7 +243,7 @@ export const QRScannerInit = () => {
         }
     }).catch(function(e) {
         console.error(e);
-        cameraInfo.innerText = "Please make sure you enable your camera.";
+        cameraInfo.innerText = "No camera found. Please make sure you enable your camera.";
     });
 
     scanner.addListener('scan', function(content) {

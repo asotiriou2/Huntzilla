@@ -248,6 +248,11 @@ main {
     margin-top: 30px;
     max-width: 500px;
     width: 100%;
+    overflow-y: auto;
+    max-height: 500px;
+    height: auto;
+    scrollbar-width: thin;
+    scrollbar-color: gray transparent;
 }
 #game-started #treasure-hunts-list li {
     width: 100%;
@@ -591,6 +596,11 @@ main {
     }
     #game-not-started h2 {
         font-size: 30px;
+    }
+}
+@media screen and (max-width: 1200px){
+    #treasure-hunts-list{
+        max-height: 400px !important;
     }
 }
 @media screen and (max-width: 1150px) {
