@@ -154,7 +154,10 @@ if (!sessionCookie){
                     question.innerHTML = data.questionText;
                     scoreContainer.ariaHidden = "false";
                     questionData = data;
-                    skipButton.ariaHidden = "false";
+                    // Only show the Skip button if the API says this question can be skipped
+                    if (data.canBeSkipped) {
+                        skipButton.ariaHidden = "false";
+                    }
                     // Display at the top the current question number out of all the questions of the selected treasure hunts
                     questionHeading.innerText = `Question ${data.currentQuestionIndex + 1} of ${numberOfQuestions}`;
 
