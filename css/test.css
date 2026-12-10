@@ -112,6 +112,9 @@ a:visited {
     align-items: center;
     justify-content: center;
 }
+#userAcceptance p{
+    text-align: center;
+}
 #HeuristicsEvaluation a{
     width: 250px;
 }
