@@ -75,6 +75,9 @@
                 <li class="menu-option">
                     <a href="leaderboard.html" class="nav-button">Leaderboard</a>
                 </li>
+                <li class="menu-option">
+                    <a href="#" id="help-btn-mobile" class="nav-button">Help ❓</a>
+                </li>
             </ul>
         </div>
         <main>
@@ -271,6 +274,77 @@
                 </div>
             </div>
         </main>
+        <div
+            id="help-modal"
+            style="
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(2px);
+                z-index: 9999;
+                justify-content: center;
+                align-items: center;
+            "
+        >
+            <div
+                style="
+                    background: #fdf6e3;
+                    width: 90%;
+                    max-width: 500px;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+                "
+            >
+                <h2 style="font-family: serif">How to play the treasure hunt</h2>
+                <div style="background: #dbe4ff; padding: 10px; margin-top: 10px; border-radius: 5px">
+                    <b>1. click start ▼</b>
+                </div>
+                <p style="padding: 5px 10px; font-size: 14px">
+                    click start to start the treasure hunt web app
+                </p>
+                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>2 put in your username ▼</b></div>
+                <p style="padding: 5px 10px; font-size: 14px">
+                    make sure your username is unique and not repeated or the same as someone else's
+                </p>
+                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>3. How to get points? ▼</b></div>
+                <p style="padding: 5px 10px; font-size: 14px">
+                    Make sure to Answer the questions correctly to get points. Remember that if you skip or a fail a question once your score will be deducted
+                </p>
+                <button
+                    id="close-help"
+                    style="
+                        width: 100%;
+                        background: #e74c3c;
+                        color: white;
+                        border: none;
+                        padding: 12px;
+                        margin-top: 15px;
+                        border-radius: 5px;
+                        cursor: pointer;
+                    "
+                >
+                    Close
+                </button>
+            </div>
+        </div>
+        <script>
+            // Help button in the top menu opens the How to Play box, same as on app.html
+            document.getElementById("help-btn").onclick = function () {
+                document.getElementById("help-modal").style.display = "flex";
+            };
+            // Help in the phone menu opens the same box on top of the menu
+            document.getElementById("help-btn-mobile").onclick = function () {
+                document.getElementById("help-modal").style.display = "flex";
+            };
+            document.getElementById("close-help").onclick = function () {
+                document.getElementById("help-modal").style.display = "none";
+            };
+        </script>
         <script src="./scripts/instascan.min.js"></script>
         <script type="module" src="scripts/question.js"></script>
         <script type="module" src="scripts/timer.js"></script>

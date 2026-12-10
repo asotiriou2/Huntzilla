@@ -76,7 +76,7 @@
                 </li>
 
                 <li class="menu-option">
-                    <a href="help.html" class="nav-button">Help ❓</a>
+                    <a href="#" id="help-btn-mobile" class="nav-button">Help ❓</a>
                 </li>
             </ul>
         </div>
@@ -203,6 +203,10 @@
         <script>
             document.getElementById("help-btn").onclick = function (e) {
                 e.preventDefault();
+                document.getElementById("help-modal").style.display = "flex";
+            };
+            // Help in the phone menu used to go to help.html, which doesn't exist, so make it open the same box on top of the menu
+            document.getElementById("help-btn-mobile").onclick = function () {
                 document.getElementById("help-modal").style.display = "flex";
             };
             document.getElementById("close-help").onclick = function () {
