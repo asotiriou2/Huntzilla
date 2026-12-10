@@ -458,3 +458,15 @@ footer {
 .youtube-video{
     margin-top: 50px;
 }
+
+/* The video is 560px wide, which is wider than a phone screen, so on phones make it fit the screen instead */
+@media screen and (max-width: 600px) {
+    .youtube-video {
+        width: 90%;
+    }
+
+    .youtube-video iframe {
+        width: 100%;
+        height: 200px;
+    }
+}
