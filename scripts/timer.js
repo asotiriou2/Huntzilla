@@ -15,11 +15,9 @@ export const timeHandler = () => {
         if (!endTime) {
             endTime = Date.now() + parseInt(treasureHuntTime);
             // console.log("no end time creating one now");
-            // endTime = Date.now() + 5000;
             // console.log(endTime.toUTCString());
             localStorage.setItem("treasure-hunt-end-time", endTime);
         }
-        console.log(endTime.toUTCString());
         setInterval(function () {
             let secondsLeft = Math.floor((endTime - Date.now()) / 1000);
 
