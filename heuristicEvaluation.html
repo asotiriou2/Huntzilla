@@ -9,6 +9,9 @@
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
         </script>
+        <!-- Same top bar as the testing page -->
+        <link rel="stylesheet" href="css/navbar-template.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet" />
     </head>
     <style>
         .tg{border-collapse:collapse}
@@ -24,12 +27,23 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            margin-top: 100px;
+            margin: 0;
+        }
+        /* The top bar sits at the very top and goes the whole width of the page */
+        header {
+            width: 100%;
         }
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Usability problems we found in Huntzilla using Nielsen's 10 heuristics, and how serious each one is." />
     <body>
+        <!-- Top bar so you can get back to the testing page from here -->
+        <header>
+            <nav class="navbar">
+                <a class="navbar-title" href="index.html">Huntzilla</a>
+                <a class="navbar-button" href="test.html">← Go Back</a>
+            </nav>
+        </header>
         <h1>Nielsen's Heuristics Evaluation</h1>
         <img src="media/heuristics.png" alt="Nielsen's Heuristics Image" width="1000px" height="auto"/>
         <div id="heuristics-container">

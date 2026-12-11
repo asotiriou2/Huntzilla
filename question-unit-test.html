@@ -12,8 +12,28 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
     </script>
+    <!-- Same top bar as the testing page -->
+    <link rel="stylesheet" href="css/navbar-template.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bahiana&display=swap" rel="stylesheet" />
+    <style>
+        /* The top bar goes edge to edge, and the test keeps some space around it */
+        body {
+            margin: 0;
+        }
+        main {
+            padding: 0 20px 20px;
+        }
+    </style>
 </head>
 <body>
+<!-- Top bar so you can get back to the testing page from here -->
+<header>
+    <nav class="navbar">
+        <a class="navbar-title" href="index.html">Huntzilla</a>
+        <a class="navbar-button" href="test.html">← Go Back</a>
+    </nav>
+</header>
+<main>
 <h1>This is The Treasure Hunt Question Test</h1>
 
 <h2>Manual Testing</h2>
@@ -48,6 +68,7 @@
         <th>Passed</th>
     </tr>
 </table>
+</main>
 <script src="scripts/question-test.js"></script>
 </body>
 </html>

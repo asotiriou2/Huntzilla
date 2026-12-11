@@ -44,3 +44,18 @@
     background-color: #26d51b;
     color: white;
 }
+
+/* Phones: title above the buttons so the bar fits on the screen */
+@media screen and (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-title {
+        width: 100%;
+        text-align: center;
+        font-size: 40px;
+    }
+}

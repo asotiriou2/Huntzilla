@@ -10,7 +10,11 @@ body{
     align-items: center;
     justify-content: flex-start;
     gap: 100px;
-    margin-top: 100px;
+}
+
+/* The top bar sits at the very top and goes the whole width of the page */
+header {
+    width: 100%;
 }
 #test-list-table,
 #user-test-feedback{
