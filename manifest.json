@@ -8,20 +8,14 @@
   "theme_color": "#0b3c5d",
   "icons": [
     {
-      "src": "logo2.png",
-      "sizes": "1000x667",
-      "type": "image/webp",
+      "src": "media/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "logo2.png",
-      "sizes": "1536x1024",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "logo.png",
-      "sizes": "1536x1024",
+      "src": "media/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
