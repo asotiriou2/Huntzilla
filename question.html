@@ -286,62 +286,25 @@
                 </div>
             </div>
         </main>
-        <div
-            id="help-modal"
-            style="
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(2px);
-                z-index: 9999;
-                justify-content: center;
-                align-items: center;
-            "
-        >
-            <div
-                style="
-                    background: #fdf6e3;
-                    width: 90%;
-                    max-width: 500px;
-                    padding: 20px;
-                    border-radius: 10px;
-                    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
-                "
-            >
-                <h2 style="font-family: serif">How to play the treasure hunt</h2>
-                <div style="background: #dbe4ff; padding: 10px; margin-top: 10px; border-radius: 5px">
+        <!-- How to Play box, its styles are in css/app.css -->
+        <div id="help-modal">
+            <div id="help-box">
+                <h2>How to play the treasure hunt</h2>
+                <div class="help-step">
                     <b>1. click start ▼</b>
                 </div>
-                <p style="padding: 5px 10px; font-size: 14px">
+                <p>
                     click start to start the treasure hunt web app
                 </p>
-                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>2 put in your username ▼</b></div>
-                <p style="padding: 5px 10px; font-size: 14px">
+                <div class="help-step"><b>2 put in your username ▼</b></div>
+                <p>
                     make sure your username is unique and not repeated or the same as someone else's
                 </p>
-                <div style="background: #dbe4ff; padding: 10px; border-radius: 5px"><b>3. How to get points? ▼</b></div>
-                <p style="padding: 5px 10px; font-size: 14px">
+                <div class="help-step"><b>3. How to get points? ▼</b></div>
+                <p>
                     Make sure to Answer the questions correctly to get points. Remember that if you skip or a fail a question once your score will be deducted
                 </p>
-                <button
-                    id="close-help"
-                    style="
-                        width: 100%;
-                        background: #e74c3c;
-                        color: white;
-                        border: none;
-                        padding: 12px;
-                        margin-top: 15px;
-                        border-radius: 5px;
-                        cursor: pointer;
-                    "
-                >
-                    Close
-                </button>
+                <button id="close-help">Close</button>
             </div>
         </div>
         <script>
