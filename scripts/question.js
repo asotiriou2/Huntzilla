@@ -99,7 +99,7 @@ if (!sessionCookie){
                 const data = await response.json();
                 console.log(data);
             }
-            ,minutesToMilliseconds(1)
+            ,minutesToMilliseconds(2)
         );
 
         // Another hamburger menu handler for responsive design
