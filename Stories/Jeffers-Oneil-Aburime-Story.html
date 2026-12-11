@@ -16,7 +16,7 @@
     <nav class="navbar">
         <a class="navbar-title" href="../index.html">Huntzilla</a>
         <a class="navbar-button" href="../notes.html">Go Back</a>
-        <a class="navbar-button navbar-right" href=ADD YOUR GITHUB LINK HERE target="_blank">GitHub</a> <!------- ADD YOUR GITHUB LINK HERE ---->
+        <a class="navbar-button navbar-right" href="https://github.com/jeffers-oneil" target="_blank">GitHub</a> <!------- ADD YOUR GITHUB LINK HERE ---->
     </nav>
 </header>
 
@@ -25,8 +25,35 @@
 
     <div class="main-centre">
         <div id="story-text">
-            <h1 id="story-name">ADD YOUR NAME HERE</h1> <!------- ADD NAAME HERE ---->
-            <p>Write your story here.</p>
+            <h1 id="story-name">Jeffers Oneil Aburime</h1> <!------- ADD NAAME HERE ---->
+            <div>
+                <h3>Introduction:</h3>
+                <p>My name is Jeffers, and I was a developer on Huntzilla, our treasure hunt web app for CO1034. My part of the project was making the app work properly on phones, fixing bugs the rest of the team found, writing the project documents, doing the heuristic evaluation and posting our launch on Instagram.</p>
+            </div>
+            <div>
+                <h3>Making it work on phones:</h3>
+                <p>Most people will play Huntzilla on a phone, so I went through every page at phone size. Three pages were missing the viewport tag, and the leaderboard, notes and references pages were spilling off the side of the screen, so I fixed them with media queries. Later I did the same for Emmanuel's YouTube video on the landing page, which was 560 pixels wide and wider than most phones.</p>
+            </div>
+            <div>
+                <h3>Fixing bugs:</h3>
+                <p>A lot of my commits were small fixes that made the app easier to use. The Help button on the question page did nothing, and Help in the phone menu went to a help.html page that didn't exist, so I made both open the How to Play box. The Skip button showed on every question, even ones that can't be skipped, so I made it only show when the API says the question can be skipped. I also gave every page a proper tab title, added a description to every page for search engines like we learned in the SEO tutorial, and found a typo in the font link on the app page that stopped our heading font from loading.</p>
+            </div>
+            <div>
+                <h3>Making it installable:</h3>
+                <p>Andreas set up the Progressive Web App, but the icons in the manifest pointed to files that weren't there and weren't square. I made a square 512 by 512 icon from our logo and pointed the manifest at it, the same way the PWA worksheet does. Then I added the manifest, theme colour and home screen icon tags to the game pages, so the app looks like Huntzilla on a phone from every page and not just the landing page.</p>
+            </div>
+            <div>
+                <h3>Documents and testing:</h3>
+                <p>I wrote up the team roles and the weekly progress reports on the notes page using our commit history, filled in the references page with everything we used, wrote the README and rewrote the landing page so it explains what the project is, who is on the team and how we are marketing it. For testing, I did the heuristic evaluation. I played through the app and checked it against Nielsen's 10 heuristics, recorded 11 problems with how serious each one was, and then went back and fixed several of them myself.</p>
+            </div>
+            <div>
+                <h3>Social media:</h3>
+                <p>I worked on our Instagram account, @hunt__zilla, aimed at UCLan students. I updated the bio and profile picture, and posted our launch post, a five-slide carousel introducing Huntzilla, along with a story to go with it.</p>
+            </div>
+            <div>
+                <h3>What I learned:</h3>
+                <p>The biggest thing I learned was how to work on the same code as four other people. One of my pushes got rejected because Andreas had pushed first, so I had to pull and merge his work before mine could go up. After that I always pulled before starting and kept each commit to one change with a clear message, so the team could see what I had done. I also tried to only use code we were taught in class, so anyone in the group could read and explain it. Most of my commits came in the last week, so next time I would start earlier and spread the work out.</p>
+            </div>
         </div>
     </div>
 
