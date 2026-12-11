@@ -56,7 +56,9 @@ const filesToCache = [
     "scripts/question-test.js",
     "scripts/score-test.js",
     "scripts/timer.js",
-    "scripts/util.js"
+    "scripts/util.js",
+    "media/google-analytics-1.png",
+    "media/google-analytics-2.png"
 ];
 
 self.addEventListener("install", (event) => {

@@ -433,6 +433,51 @@ footer {
     padding: 5px;
 }
 
+#google-analytics-statistics{
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: white;
+    padding: 20px;
+    margin-top: 100px;
+    background-color: #005e89;
+    border-radius: 15px;
+    border: #007bb3 5px solid;
+    overflow: auto;
+}
+#google-analytics-statistics h1{
+    font-size: 25px;
+    color: yellow;
+    text-align: center;
+}
+#google-analytics-statistics p{
+    font-size: 18px;
+    text-align: center;
+    max-width: 500px;
+}
+#google-analytics-statistics #screenshots{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+#google-analytics-statistics #screenshots img{
+    width: 800px;
+    height: auto;
+}
+@media screen and (max-width: 900px){
+    #google-analytics-statistics #screenshots img{
+        width: 600px;
+    }
+}
+@media screen and (max-width: 670px){
+    #google-analytics-statistics #screenshots img{
+        width: 500px;
+    }
+}
 /* On phones the three buttons and the social media posts didn't fit side by side, so stack them */
 @media screen and (max-width: 600px) {
     #navigation ul {
@@ -454,11 +499,22 @@ footer {
         transform: none;
         box-sizing: border-box;
     }
+    #google-analytics-statistics{
+        width: 100%;
+    }
+    #google-analytics-statistics #screenshots img{
+        width: 100%;
+    }
+    #google-analytics-statistics p{
+        font-size: 15px;
+    }
+    #google-analytics-statistics h1{
+        font-size: 20px;
+    }
 }
 .youtube-video{
     margin-top: 50px;
 }
-
 /* The video is 560px wide, which is wider than a phone screen, so on phones make it fit the screen instead */
 @media screen and (max-width: 600px) {
     .youtube-video {
